@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>企业官方网站</title>
+    <!-- 引入Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 引入Bootstrap图标库 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        
+        .header {
+            background-color: #fff;
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo-container {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        .logo {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* 导航菜单样式 - 修改为无四周空白 */
+        .nav-container {
+            width: 100%;
+            padding: 0;
+            background-color: #1e88e5;
+        }
+        .nav {
+            display: flex;
+            justify-content: center;
+            background-color: #1e88e5;
+            padding: 0;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            font-size: 16px;
+            white-space: nowrap;
+            transition: background 0.3s;
+            position: relative;
+        }
+        .nav a:hover {
+            background-color: #1565c0;
+        }
+        .nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: rgba(255,255,255,0.7);
+            transition: width 0.3s ease;
+        }
+        .nav a:hover::before {
+            width: 100%;
+        }
+        .nav a.active::before {
+            width: 100%;
+            background-color: white;
+        }
+
+        /* 鼠标点击特效样式 */
+        .click-effect {
+            position: fixed;
+            width: 59.5px;
+            height: 50px;
+            pointer-events: none;
+            background-image: url('images/logo1.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            animation: clickAnimation 1s ease-out forwards;
+            transform: translate(-50%, -50%) scale(0);
+            opacity: 0.8;
+            z-index: 9999;
+        }
+
+        @keyframes clickAnimation {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        /* 轮播图样式 - 七张图片 */
+        .carousel-container {
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .carousel-item img {
+            height: 500px;
+            object-fit: cover;
+        }
+        
+        /* 产品展示区域 - 三个一排 */
+        #products-section {  /* 添加这个ID用于跳转 */
+            padding: 40px 0;
+            scroll-margin-top: 80px; /* 跳转时留出导航栏空间 */
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 28px;
+            color: #1e88e5;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: #1e88e5;
+        }
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        .product {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            perspective: 1000px;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+        .product:hover {
+            transform: translateY(-10px) rotateY(10deg);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        .product-img {
+            height: 220px;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            backface-visibility: hidden;
+            transform: translateZ(20px);
+        }
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .product:hover .product-img img {
+            transform: scale(1.05);
+        }
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+        .product-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .product-desc {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .product-price {
+            color: #e53935;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        .product-btn {
+            display: inline-block;
+            padding: 8px 20px;
+            background-color: #1e88e5;
+            color: white;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        .product-btn:hover {
+            background-color: #1565c0;
+            color: white;
+        }
+        
+        /* 页脚样式 - 修改为与其他页面统一 */
+        .footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: #1e88e5;
+        }
+        
+        .footer-column p, 
+        .footer-column a {
+            color: #ecf0f1;
+            margin-bottom: 10px;
+            display: block;
+            line-height: 1.6;
+        }
+        
+        .footer-column a:hover {
+            color: #1e88e5;
+            text-decoration: none;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bdc3c7;
+            font-size: 14px;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding: 0;
+                white-space: nowrap;
+            }
+            .nav a {
+                padding: 15px;
+            }
+            /* 手机版轮播图高度缩小到三分之一 */
+            .carousel-item img {
+                height: 300px;
+            }
+            #products-section {
+                scroll-margin-top: 60px;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            /* 手机版页脚内容居中 */
+            .footer-column {
+                text-align: center;
+            }
+            .footer-column h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .products {
+                grid-template-columns: 1fr;
+            }
+            /* 进一步减小手机版轮播图高度 */
+            .carousel-item img {
+                height: 200px;
+            }
+        }
+        
+        body {
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* 快捷发布按钮样式 */
+        .quick-post-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #1e88e5;
+            color: white;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        .quick-post-btn:hover {
+            background-color: #1565c0;
+            transform: scale(1.1);
+        }
+
+        /* 轮播图管理模态框 */
+        .edit-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .edit-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* 图片上传相关样式 */
+        .image-preview {
+            border: 1px dashed #ddd;
+            padding: 10px;
+            border-radius: 4px;
+            text-align: center;
+            background-color: #f9f9f9;
+            display: none;
+        }
+
+        .image-preview img {
+            max-width: 100%;
+            max-height: 200px;
+        }
+
+        /* 轮播图管理按钮 */
+        .carousel-edit-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 100;
+            background-color: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 5px 10px;
+            cursor: pointer;
+            display: none;
+        }
+
+        .carousel-container:hover .carousel-edit-btn {
+            display: block;
+        }
+
+        /* 管理员状态栏 */
+        #adminStatusBar {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: #f0f0f0;
+            padding: 5px 10px;
+            border-radius: 4px;
+            display: none;
+            z-index: 9999;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        #logoutBtn {
+            margin-left: 8px;
+            padding: 2px 6px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        #logoutBtn:hover {
+            background: #c82333;
+        }
+
+        /* 轮播图项管理 */
+        .carousel-items-list {
+            margin-top: 20px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            padding: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .carousel-item-controls {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .carousel-item-controls img {
+            width: 80px;
+            height: 50px;
+            object-fit: cover;
+            margin-right: 10px;
+        }
+
+        .carousel-item-controls input {
+            flex-grow: 1;
+            margin-right: 10px;
+        }
+
+        .carousel-item-controls button {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            padding: 3px 8px;
+            cursor: pointer;
+        }
+
+        .add-carousel-item {
+            margin-top: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部区域 - Logo填满整个区域 -->
+    <header class="header">
+        <div class="logo-container">
+            <a href="index.html"><img src="images/logo.png" alt="企业LOGO" class="logo"></a>
+        </div>
+    </header>
+    
+    <!-- 导航菜单 - 四周无空白 -->
+    <div class="nav-container">
+        <nav class="nav">
+    <a href="index.html">首页</a>
+    <a href="about.html">公司简介</a>
+    <a href="products.html">产品中心</a>
+    <a href="application.html">行业应用</a>
+    <a href="news.html">文章中心</a>
+    <a href="jobs.html">人才招聘</a>
+    <a href="contact.html">联系我们</a>
+</nav>
+    </div>
+    
+    <!-- 七图轮播 -->
+    <div class="carousel-container">
+        <button class="carousel-edit-btn" id="editCarouselBtn"><i class="bi bi-pencil"></i> 管理轮播图</button>
+        <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators" id="carouselIndicators">
+                <!-- 指示器将通过JavaScript动态生成 -->
+            </div>
+            <div class="carousel-inner" id="carouselInner">
+                <!-- 轮播项将通过JavaScript动态生成 -->
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </div>
+    
+   <!-- 修改首页的产品展示部分 -->
+<div id="products-section" class="container">
+    <h2 class="section-title">精选产品</h2>
+    <div class="products" id="featuredProductsContainer">
+        <!-- 精选产品将通过JavaScript动态加载 -->
+    </div>
+</div>
+<!-- 页脚 - 修改为与其他页面统一 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>关于我们</h3>
+                    <p>我们公司成立于2016年，是一家专业单绞，双绞，管绞，预扭，等电线电缆制造专用设备商，我们秉持着以客户为本，客户至上，合作共赢的原则竭诚为您服务。</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>快速链接</h3>
+                    <a href="index.html">首页</a>
+                    <a href="about.html">公司简介</a>
+                    <a href="index.html#products-section">产品中心</a>
+                    <a href="application.html">行业应用</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>服务支持</h3>
+                    <a href="news.html">文章中心</a>
+                    <a href="jobs.html">人才招聘</a>
+                    <a href="contact.html">联系我们</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>联系我们</h3>
+                    <p>地址：广东省东莞市虎门镇北栅华深科技园</p>
+                    <p>电话：13632680468</p>
+                    <p>邮箱：947690705@qq.com</p>
+                    <p>工作时间：周一至周五 8:00-18:00</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2025 易丝特精密设备（东莞）有限公司 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 快捷发布按钮 -->
+    <div class="quick-post-btn" id="quickPostBtn">
+        <i class="bi bi-plus-lg"></i>
+    </div>
+    
+    <!-- 轮播图管理模态框 -->
+    <div class="edit-modal" id="editModal">
+        <div class="edit-form">
+            <h3 class="text-center mb-4">管理轮播图</h3>
+            <div class="form-group">
+                <label for="carouselImage">上传新图片</label>
+                <input type="file" id="carouselImage" class="form-control" accept="image/*">
+                <div class="image-preview mt-2" id="imagePreview">
+                    <img id="previewImage" src="#" alt="预览图">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="carouselAltText">图片描述</label>
+                <input type="text" id="carouselAltText" class="form-control" placeholder="输入图片描述">
+            </div>
+            <button class="add-carousel-item" id="addCarouselItem">添加轮播图项</button>
+            
+            <div class="carousel-items-list" id="carouselItemsList">
+                <!-- 轮播图项将通过JavaScript动态生成 -->
+            </div>
+            
+            <div class="form-actions mt-4">
+                <button class="btn btn-secondary" id="cancelEdit">取消</button>
+                <button class="btn btn-primary" id="saveCarousel">保存更改</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 管理员状态栏 -->
+    <div id="adminStatusBar">
+        管理员: <span id="adminEmail"></span>
+        <button id="logoutBtn">退出</button>
+    </div>
+
+    <!-- 引入Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取DOM元素
+            const quickPostBtn = document.getElementById('quickPostBtn');
+            const editModal = document.getElementById('editModal');
+            const editCarouselBtn = document.getElementById('editCarouselBtn');
+            const cancelEdit = document.getElementById('cancelEdit');
+            const saveCarousel = document.getElementById('saveCarousel');
+            const carouselImage = document.getElementById('carouselImage');
+            const carouselAltText = document.getElementById('carouselAltText');
+            const addCarouselItem = document.getElementById('addCarouselItem');
+            const carouselItemsList = document.getElementById('carouselItemsList');
+            const carouselInner = document.getElementById('carouselInner');
+            const carouselIndicators = document.getElementById('carouselIndicators');
+            const adminStatusBar = document.getElementById('adminStatusBar');
+            const adminEmail = document.getElementById('adminEmail');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const imagePreview = document.getElementById('imagePreview');
+            const previewImage = document.getElementById('previewImage');
+            
+            // 轮播图数据
+            let carouselItems = [];
+            let isAdmin = false;
+            // 获取精选产品
+            async function fetchFeaturedProducts() {
+                try {
+                    const response = await fetch('get_products.php?featured=true');
+                    if (!response.ok) {
+                        throw new Error('获取精选产品失败');
+                    }
+                    return await response.json();
+                } catch (error) {
+                    console.error('获取精选产品失败:', error);
+                    return [];
+                }
+            }
+
+            // 渲染精选产品
+            async function renderFeaturedProducts() {
+                const featuredProducts = await fetchFeaturedProducts();
+                const container = document.getElementById('featuredProductsContainer');
+                
+                // 如果没有精选产品，隐藏整个部分
+                const section = document.getElementById('products-section');
+                if (featuredProducts.length === 0) {
+                    section.style.display = 'none';
+                    return;
+                }
+                
+                // 显示精选产品部分
+                section.style.display = 'block';
+                container.innerHTML = '';
+                
+                featuredProducts.forEach(product => {
+                    const productItem = document.createElement('div');
+                    productItem.className = 'product';
+                    productItem.setAttribute('data-id', product.id);
+                    productItem.onclick = () => window.location.href = `product-detail.html?id=${product.id}`;
+                    
+                    productItem.innerHTML = `
+                        <div class="product-img">
+                            <img src="${product.mainMedia || 'images/default-product.jpg'}" alt="${product.title}">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">${product.title}</h3>
+                            <p class="product-desc">${product.description ? product.description.substring(0, 50) + (product.description.length > 50 ? '...' : '') : '暂无描述'}</p>
+                            <a href="product-detail.html?id=${product.id}" class="product-btn">查看详情</a>
+                        </div>
+                    `;
+                    
+                    container.appendChild(productItem);
+                });
+            }
+
+            // 在页面加载时调用
+            renderFeaturedProducts();
+            // 检查管理员状态
+            async function checkAdminStatus() {
+                try {
+                    const response = await fetch('auth.php?action=check');
+                    if (!response.ok) {
+                        return false;
+                    }
+                    const result = await response.json();
+                    isAdmin = result.success;
+                    
+                    // 更新管理员状态栏
+                    if (isAdmin) {
+                        adminEmail.textContent = result.email || '管理员';
+                        adminStatusBar.style.display = 'block';
+                        editCarouselBtn.style.display = 'block';
+                    } else {
+                        adminStatusBar.style.display = 'none';
+                        editCarouselBtn.style.display = 'none';
+                    }
+                    
+                    return isAdmin;
+                } catch (error) {
+                    console.error('验证管理员状态失败:', error);
+                    isAdmin = false;
+                    adminStatusBar.style.display = 'none';
+                    editCarouselBtn.style.display = 'none';
+                    return false;
+                }
+            }
+            
+            // 登出功能
+            async function adminLogout() {
+                try {
+                    await fetch('auth.php?action=logout');
+                    isAdmin = false;
+                    adminStatusBar.style.display = 'none';
+                    editCarouselBtn.style.display = 'none';
+                    alert('已退出管理员账号');
+                } catch (error) {
+                    console.error('登出失败:', error);
+                }
+            }
+            
+            // 从服务器获取轮播图数据
+            async function fetchCarouselItems() {
+                try {
+                    const response = await fetch('get_carousel.php');
+                    if (!response.ok) {
+                        throw new Error('获取轮播图数据失败');
+                    }
+                    return await response.json();
+                } catch (error) {
+                    console.error('获取轮播图数据失败:', error);
+                    return [];
+                }
+            }
+            // 在 index.html 的 JavaScript 部分添加以下代码
+            async function fetchFeaturedProducts() {
+                try {
+                    const response = await fetch('get_products.php');
+                    if (!response.ok) {
+                        throw new Error('获取产品数据失败');
+                    }
+                    const allProducts = await response.json();
+                    return allProducts.filter(product => product.featured);
+                } catch (error) {
+                    console.error('获取精选产品失败:', error);
+                    return [];
+                }
+            }
+
+            // 渲染精选产品
+            async function renderFeaturedProducts() {
+                const featuredProducts = await fetchFeaturedProducts();
+                const productsContainer = document.querySelector('#products-section .products');
+                
+                if (featuredProducts.length === 0) {
+                    productsContainer.innerHTML = '<p class="text-center py-5">暂无精选产品</p>';
+                    return;
+                }
+                
+                productsContainer.innerHTML = '';
+                
+                featuredProducts.forEach(product => {
+                    const productItem = document.createElement('div');
+                    productItem.className = 'product';
+                    productItem.setAttribute('data-id', product.id);
+                    productItem.onclick = () => window.location.href = `product-detail.html?id=${product.id}`;
+                    
+                    productItem.innerHTML = `
+                        <div class="product-img">
+                            <img src="${product.mainMedia || 'images/default-product.jpg'}" alt="${product.title}">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">${product.title}</h3>
+                            <p class="product-desc">${product.description ? product.description.substring(0, 50) + '...' : '暂无描述'}</p>
+                            <div class="product-price">${product.price || '价格面议'}</div>
+                            <a href="product-detail.html?id=${product.id}" class="product-btn">查看详情</a>
+                        </div>
+                    `;
+                    
+                    productsContainer.appendChild(productItem);
+                });
+            }
+
+            // 在页面加载时调用
+            document.addEventListener('DOMContentLoaded', function() {
+                // ...其他初始化代码...
+                renderFeaturedProducts();
+            });
+            // 保存轮播图数据到服务器
+            async function saveCarouselItems(items) {
+                try {
+                    const response = await fetch('save_carousel.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(items)
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (!response.ok || !result.success) {
+                        throw new Error(result.message || '保存轮播图失败');
+                    }
+                    
+                    return result;
+                } catch (error) {
+                    console.error('保存轮播图失败:', error);
+                    throw error;
+                }
+            }
+            
+            // 上传图片
+            async function uploadImage(file) {
+                const formData = new FormData();
+                formData.append('image', file);
+                
+                try {
+                    const response = await fetch('upload_image.php', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error('上传失败');
+                    }
+                    
+                    const result = await response.json();
+                    return result.imageUrl;
+                } catch (error) {
+                    console.error('图片上传失败:', error);
+                    throw error;
+                }
+            }
+            
+            // 渲染轮播图
+            function renderCarousel() {
+                carouselInner.innerHTML = '';
+                carouselIndicators.innerHTML = '';
+                
+                if (carouselItems.length === 0) {
+                    // 如果没有轮播图项，显示默认项
+                    carouselInner.innerHTML = `
+                        <div class="carousel-item active">
+                            <img src="images/default-banner.jpg" class="d-block w-100" alt="默认轮播图">
+                        </div>
+                    `;
+                    carouselIndicators.innerHTML = `
+                        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+                    `;
+                    return;
+                }
+                
+                carouselItems.forEach((item, index) => {
+                    const isActive = index === 0 ? 'active' : '';
+                    
+                    // 添加轮播项
+                    const carouselItem = document.createElement('div');
+                    carouselItem.className = `carousel-item ${isActive}`;
+                    carouselItem.innerHTML = `
+                        <img src="${item.image}" class="d-block w-100" alt="${item.alt || '轮播图'}">
+                    `;
+                    carouselInner.appendChild(carouselItem);
+                    
+                    // 添加指示器
+                    const indicator = document.createElement('button');
+                    indicator.type = 'button';
+                    indicator.dataset.bsTarget = '#mainCarousel';
+                    indicator.dataset.bsSlideTo = index;
+                    if (isActive) indicator.className = 'active';
+                    carouselIndicators.appendChild(indicator);
+                });
+                
+                // 重新初始化轮播图
+                const carousel = new bootstrap.Carousel(document.getElementById('mainCarousel'), {
+                    interval: 3000,
+                    wrap: true,
+                    pause: 'hover'
+                });
+            }
+            
+            // 渲染轮播图管理列表
+            function renderCarouselEditList() {
+                carouselItemsList.innerHTML = '';
+                
+                if (carouselItems.length === 0) {
+                    carouselItemsList.innerHTML = '<p>暂无轮播图项</p>';
+                    return;
+                }
+                
+                carouselItems.forEach((item, index) => {
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'carousel-item-controls';
+                    itemElement.innerHTML = `
+                        <img src="${item.image}" alt="预览">
+                        <input type="text" class="form-control" value="${item.alt || ''}" placeholder="图片描述" data-index="${index}">
+                        <button class="remove-carousel-item" data-index="${index}">删除</button>
+                    `;
+                    carouselItemsList.appendChild(itemElement);
+                });
+                
+                // 添加删除按钮事件
+                document.querySelectorAll('.remove-carousel-item').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        carouselItems.splice(index, 1);
+                        renderCarouselEditList();
+                    });
+                });
+                
+                // 添加描述更改事件
+                document.querySelectorAll('#carouselItemsList input').forEach(input => {
+                    input.addEventListener('change', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        carouselItems[index].alt = this.value;
+                    });
+                });
+            }
+            
+            // 初始化页面
+            async function initPage() {
+                // 检查管理员状态
+                await checkAdminStatus();
+                
+                // 获取轮播图数据
+                carouselItems = await fetchCarouselItems();
+                
+                // 渲染轮播图
+                renderCarousel();
+            }
+            
+            // 初始化
+            initPage();
+            
+            // 快捷发布按钮点击事件
+            quickPostBtn.addEventListener('click', async function() {
+                // 检查管理员状态
+                const isAdmin = await checkAdminStatus();
+                
+                if (!isAdmin) {
+                    // 跳转到登录页，明确指定要返回jobs.html
+                    window.location.href = 'admin_login.html?redirect=' + encodeURIComponent(window.location.pathname);
+                    return;
+                }
+                
+                // 显示编辑模态框
+                editModal.style.display = 'flex';
+                renderCarouselEditList();
+            });
+            
+            // 管理轮播图按钮点击事件
+            editCarouselBtn.addEventListener('click', async function() {
+                // 显示编辑模态框
+                editModal.style.display = 'flex';
+                renderCarouselEditList();
+            });
+            
+            // 取消编辑
+            cancelEdit.addEventListener('click', function() {
+                editModal.style.display = 'none';
+            });
+            
+            // 图片预览功能
+            carouselImage.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        previewImage.src = e.target.result;
+                        imagePreview.style.display = 'block';
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    imagePreview.style.display = 'none';
+                }
+            });
+            
+            // 添加轮播图项
+            addCarouselItem.addEventListener('click', async function() {
+                const file = carouselImage.files[0];
+                const altText = carouselAltText.value;
+                
+                if (!file) {
+                    alert('请选择要上传的图片');
+                    return;
+                }
+                
+                try {
+                    // 上传图片
+                    const imageUrl = await uploadImage(file);
+                    
+                    // 添加到轮播图项
+                    carouselItems.push({
+                        image: imageUrl,
+                        alt: altText
+                    });
+                    
+                    // 重置表单
+                    carouselImage.value = '';
+                    carouselAltText.value = '';
+                    imagePreview.style.display = 'none';
+                    
+                    // 重新渲染列表
+                    renderCarouselEditList();
+                    
+                    alert('轮播图项添加成功！');
+                } catch (error) {
+                    console.error('添加轮播图项失败:', error);
+                    alert('添加轮播图项失败: ' + error.message);
+                }
+            });
+            
+            // 保存轮播图更改
+            saveCarousel.addEventListener('click', async function() {
+                const originalText = saveCarousel.textContent;
+                saveCarousel.textContent = '保存中...';
+                saveCarousel.disabled = true;
+                
+                try {
+                    // 保存到服务器
+                    await saveCarouselItems(carouselItems);
+                    
+                    // 关闭模态框
+                    editModal.style.display = 'none';
+                    
+                    // 重新渲染轮播图
+                    renderCarousel();
+                    
+                    alert('轮播图更新成功！');
+                } catch (error) {
+                    console.error('保存轮播图失败:', error);
+                    alert('保存轮播图失败: ' + error.message);
+                } finally {
+                    saveCarousel.textContent = originalText;
+                    saveCarousel.disabled = false;
+                }
+            });
+            
+            // 登出按钮点击事件
+            logoutBtn.addEventListener('click', adminLogout);
+            
+            // 鼠标点击特效
+            document.addEventListener('click', function(e) {
+                // 创建特效元素
+                const effect = document.createElement('div');
+                effect.className = 'click-effect';
+                
+                // 设置位置
+                effect.style.left = e.clientX + 'px';
+                effect.style.top = e.clientY + 'px';
+                
+                // 添加到页面
+                document.body.appendChild(effect);
+                
+                // 动画结束后移除元素
+                setTimeout(() => {
+                    effect.remove();
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>

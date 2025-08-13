@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>行业应用 - 企业名称</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", sans-serif; }
+        body { background-color: #f5f5f5; color: #333; }
+        
+        /* 修改logo部分样式，与首页保持一致 */
+        .header {
+            background-color: #fff;
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo-container {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        .logo {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* 导航菜单样式 - 修改为与首页一致 */
+        .nav-container {
+            width: 100%;
+            padding: 0;
+            background-color: #1e88e5;
+        }
+        .nav { 
+            display: flex; 
+            justify-content: center; 
+            background-color: #1e88e5; 
+            padding: 0; 
+            flex-wrap: wrap; 
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .nav a { 
+            color: white; 
+            text-decoration: none; 
+            padding: 15px 20px; 
+            font-size: 16px; 
+            white-space: nowrap; 
+            transition: background 0.3s; 
+            position: relative; 
+            overflow: hidden;
+        }
+        .nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: rgba(255,255,255,0.7);
+            transition: width 0.3s ease;
+        }
+        .nav a:hover::before {
+            width: 100%;
+        }
+        .nav a.active::before {
+            width: 100%;
+            background-color: white;
+        }
+        .nav a:hover { background-color: #1565c0; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        .section-title { text-align: center; margin: 40px 0 30px; font-size: 28px; color: #1e88e5; position: relative; padding-bottom: 15px; }
+        .section-title::after { content: ""; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 80px; height: 3px; background: #1e88e5; }
+        .footer { background-color: #2c3e50; color: white; padding: 50px 0 20px; margin-top: 60px; }
+        
+        /* 鼠标点击特效样式 */
+        .click-effect {
+            position: fixed;
+            width: 59.5px;
+            height: 50px;
+            pointer-events: none;
+            background-image: url('images/logo1.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            animation: clickAnimation 1s ease-out forwards;
+            transform: translate(-50%, -50%) scale(0);
+            opacity: 0.8;
+            z-index: 9999;
+        }
+
+        @keyframes clickAnimation {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        /* 行业应用特有样式 */
+        .hero-section { 
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('images/hero-bg.jpg'); 
+            background-size: cover; 
+            background-position: center; 
+            color: white; 
+            padding: 100px 0; 
+            text-align: center;
+        }
+        .hero-title { font-size: 48px; margin-bottom: 20px; }
+        .hero-subtitle { font-size: 20px; margin-bottom: 30px; }
+        
+        /* 应用案例卡片样式 */
+        .application-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 30px; margin: 40px 0; }
+        .application-item { 
+            background: white; 
+            border-radius: 8px; 
+            overflow: hidden; 
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1); 
+            transition: all 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+        .application-item:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+        .application-img { height: 200px; overflow: hidden; }
+        .application-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .application-item:hover .application-img img { transform: scale(1.05); }
+        .application-content { padding: 20px; }
+        .application-date { color: #888; font-size: 14px; margin-bottom: 10px; }
+        .application-title { font-size: 18px; margin-bottom: 10px; color: #333; }
+        .application-excerpt { color: #666; line-height: 1.6; margin-bottom: 15px; }
+        .pagination { justify-content: center; margin: 30px 0; }
+        
+        /* 快捷发布按钮样式 */
+        .quick-post-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #1e88e5;
+            color: white;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        .quick-post-btn:hover {
+            background-color: #1565c0;
+            transform: scale(1.1);
+        }
+        
+        /* 发布表单模态框样式 */
+        .post-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+        }
+        .post-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .form-group textarea {
+            min-height: 150px;
+        }
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        /* 确认删除模态框 */
+        .delete-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1002;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* 图片上传相关样式 */
+        .image-preview {
+            border: 1px dashed #ddd;
+            padding: 10px;
+            border-radius: 4px;
+            text-align: center;
+            background-color: #f9f9f9;
+            display: none;
+        }
+        .image-preview img {
+            max-width: 100%;
+            max-height: 200px;
+        }
+        
+        /* 管理按钮样式 */
+        .admin-actions {
+            display: flex;
+            gap: 5px;
+            margin-top: 10px;
+        }
+        .admin-btn {
+            padding: 5px 10px;
+            font-size: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .edit-btn {
+            background-color: #ffc107;
+            border: none;
+            color: #212529;
+        }
+        .delete-btn {
+            background-color: #dc3545;
+            border: none;
+            color: white;
+        }
+
+        /* 管理员状态栏 */
+        #adminStatusBar {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: #f0f0f0;
+            padding: 5px 10px;
+            border-radius: 4px;
+            display: none;
+            z-index: 9999;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        #logoutBtn {
+            margin-left: 8px;
+            padding: 2px 6px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        #logoutBtn:hover {
+            background: #c82333;
+        }
+        
+        /* 无内容提示 */
+        #noApplications {
+            display: none;
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title { font-size: 36px; }
+            .hero-subtitle { font-size: 16px; }
+            .quick-post-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+                bottom: 20px;
+                right: 20px;
+            }
+            .application-container {
+                grid-template-columns: 1fr;
+            }
+            
+            /* 导航菜单响应式调整 */
+            .nav {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding: 0;
+                white-space: nowrap;
+            }
+            .nav a {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 修改后的头部区域，与首页一致 -->
+    <header class="header">
+        <div class="logo-container">
+            <a href="index.html"><img src="images/logo.png" alt="企业LOGO" class="logo"></a>
+        </div>
+    </header>
+    
+    <!-- 导航菜单 - 添加nav-container包裹层 -->
+    <div class="nav-container">
+        <nav class="nav">
+            <a href="index.html">首页</a>
+            <a href="about.html">公司简介</a>
+            <a href="products.html">产品中心</a>
+            <a href="application.html" class="active">行业应用</a>
+            <a href="news.html">文章中心</a>
+            <a href="jobs.html">人才招聘</a>
+            <a href="contact.html">联系我们</a>
+        </nav>
+    </div>
+    
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">电线电缆行业行业应用</h1>
+            <p class="hero-subtitle">我们的产品被广泛应用于汽车线行业、消费电子电线行业、医疗线行业、机器人线缆、航空航天通讯等行业。</p>
+        </div>
+    </section>
+    
+    <div class="container" style="padding: 40px 0;">
+        <h2 class="section-title">应用案例</h2>
+        
+        <div class="application-container" id="applicationContainer">
+            <!-- 应用案例将通过JavaScript动态加载 -->
+        </div>
+        
+        <!-- 无内容提示 -->
+        <div id="noApplications" class="text-center py-5">
+            <h4>暂无应用案例</h4>
+            <p class="text-muted">当前没有可显示的应用案例，请稍后再试或联系管理员。</p>
+        </div>
+    </div>
+    
+    <!-- 快捷发布按钮 -->
+    <div class="quick-post-btn" id="quickPostBtn">
+        <i class="bi bi-plus-lg"></i>
+    </div>
+    
+    <!-- 发布应用案例模态框 -->
+    <div class="post-modal" id="postModal">
+        <div class="post-form">
+            <h3 class="text-center mb-4" id="postModalTitle">发布新应用案例</h3>
+            <input type="hidden" id="editApplicationId">
+            <div class="form-group">
+                <label for="postTitle">案例标题</label>
+                <input type="text" id="postTitle" class="form-control" placeholder="请输入案例标题">
+            </div>
+            <div class="form-group">
+                <label for="postDate">发布日期</label>
+                <input type="date" id="postDate" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="postImage">封面图片</label>
+                <input type="file" id="postImage" class="form-control" accept="image/*">
+                <div class="image-preview mt-2" id="imagePreview">
+                    <img id="previewImage" src="#" alt="预览图">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="postExcerpt">案例摘要</label>
+                <textarea id="postExcerpt" class="form-control" placeholder="请输入案例摘要"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="postContent">案例详情</label>
+                <textarea id="postContent" class="form-control" placeholder="请输入案例详情"></textarea>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-secondary" id="cancelPost">取消</button>
+                <button class="btn btn-primary" id="submitPost">发布</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 确认删除模态框 -->
+    <div class="delete-modal" id="deleteModal">
+        <div class="post-form" style="max-width: 400px;">
+            <h3 class="text-center mb-4">确认删除</h3>
+            <p class="text-center">确定要删除这个应用案例吗？此操作无法撤销。</p>
+            <input type="hidden" id="deleteApplicationId">
+            <div class="form-actions mt-4">
+                <button class="btn btn-secondary" id="cancelDelete">取消</button>
+                <button class="btn btn-danger" id="confirmDelete">确认删除</button>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h3>关于我们</h3>
+                    <p>我们公司成立于2016年，是一家专业单绞，双绞，管绞，预扭，等电线电缆制造专用设备商，我们秉持着以客户为本，客户至上，合作共赢的原则竭诚为您服务。</p>
+                </div>
+                <div class="col-md-4">
+                    <h3>快速链接</h3>
+                    <a href="index.html">首页</a>
+                    <a href="about.html">公司简介</a>
+                    <a href="products.html">产品中心</a>
+                    <a href="application.html">行业应用</a>
+                </div>
+                <div class="col-md-4">
+                    <h3>联系方式</h3>
+                    <p>电话：13632680468</p>
+                    <p>邮箱：947690705@qq.com</p>
+                    <p>地址：广东省东莞市虎门镇北栅华深科技园</p>
+                </div>
+            </div>
+            <div class="copyright" style="margin-top: 30px; text-align: center;">
+                <p>© 2025 易丝特精密设备（东莞）有限公司 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- 管理员状态栏 -->
+    <div id="adminStatusBar">
+        管理员: <span id="adminEmail"></span>
+        <button id="logoutBtn">退出</button>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取DOM元素
+            const quickPostBtn = document.getElementById('quickPostBtn');
+            const postModal = document.getElementById('postModal');
+            const deleteModal = document.getElementById('deleteModal');
+            const cancelPost = document.getElementById('cancelPost');
+            const submitPost = document.getElementById('submitPost');
+            const cancelDelete = document.getElementById('cancelDelete');
+            const confirmDelete = document.getElementById('confirmDelete');
+            const applicationContainer = document.getElementById('applicationContainer');
+            const noApplications = document.getElementById('noApplications');
+            const postModalTitle = document.getElementById('postModalTitle');
+            const editApplicationId = document.getElementById('editApplicationId');
+            const deleteApplicationId = document.getElementById('deleteApplicationId');
+            const imagePreview = document.getElementById('imagePreview');
+            const previewImage = document.getElementById('previewImage');
+            const postImage = document.getElementById('postImage');
+            const adminStatusBar = document.getElementById('adminStatusBar');
+            const adminEmail = document.getElementById('adminEmail');
+            const logoutBtn = document.getElementById('logoutBtn');
+            
+            // 应用案例数据
+            let applications = [];
+            let isAdmin = false;
+            let isEditMode = false;
+            
+            // 检查管理员状态
+            async function checkAdminStatus() {
+                try {
+                    const response = await fetch('auth.php?action=check');
+                    if (!response.ok) {
+                        return false;
+                    }
+                    const result = await response.json();
+                    isAdmin = result.success;
+                    
+                    // 更新管理员状态栏
+                    if (isAdmin) {
+                        adminEmail.textContent = result.email || '管理员';
+                        adminStatusBar.style.display = 'block';
+                    } else {
+                        adminStatusBar.style.display = 'none';
+                    }
+                    
+                    return isAdmin;
+                } catch (error) {
+                    console.error('验证管理员状态失败:', error);
+                    isAdmin = false;
+                    adminStatusBar.style.display = 'none';
+                    return false;
+                }
+            }
+            
+            // 登出功能
+            async function adminLogout() {
+                try {
+                    await fetch('auth.php?action=logout');
+                    isAdmin = false;
+                    isEditMode = false;
+                    adminStatusBar.style.display = 'none';
+                    renderApplications();
+                } catch (error) {
+                    console.error('登出失败:', error);
+                }
+            }
+            
+            // 从服务器获取应用案例数据
+            async function fetchApplications() {
+                try {
+                    const response = await fetch('get_applications.php');
+                    if (!response.ok) {
+                        throw new Error('获取应用案例数据失败');
+                    }
+                    return await response.json();
+                } catch (error) {
+                    console.error('获取应用案例数据失败:', error);
+                    return [];
+                }
+            }
+            
+            // 保存应用案例到服务器
+            async function saveApplicationsToServer(applicationsData) {
+                try {
+                    const response = await fetch('save_applications.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(applicationsData)
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (!response.ok || !result.success) {
+                        throw new Error(result.message || '保存应用案例失败');
+                    }
+                    
+                    return result;
+                } catch (error) {
+                    console.error('保存应用案例失败:', error);
+                    throw error;
+                }
+            }
+            
+            // 保存应用案例
+            async function saveApplications() {
+                try {
+                    const result = await saveApplicationsToServer(applications);
+                    console.log('保存成功:', result);
+                    return result;
+                } catch (error) {
+                    console.error('保存应用案例时出错:', error);
+                    throw error;
+                }
+            }
+            
+           // 渲染应用案例列表
+            async function renderApplications() {
+                applicationContainer.innerHTML = '';
+                
+                if (applications.length === 0) {
+                    noApplications.style.display = 'block';
+                    applicationContainer.style.display = 'none';
+                    return;
+                } else {
+                    noApplications.style.display = 'none';
+                    applicationContainer.style.display = 'grid';
+                }
+                
+                // 检查管理员状态
+                await checkAdminStatus();
+                
+                // 按日期降序排序
+                const sortedApplications = [...applications].sort((a, b) => new Date(b.date) - new Date(a.date));
+                
+                sortedApplications.forEach(application => {
+                    const formattedDate = new Date(application.date).toLocaleDateString('zh-CN', {
+                        year: 'numeric',
+                        month: '2-digit',
+                        day: '2-digit'
+                    }).replace(/\//g, '-');
+                    
+                    const applicationItem = document.createElement('div');
+                    applicationItem.className = 'application-item';
+                    applicationItem.setAttribute('data-id', application.id);
+                    
+                    let adminActions = '';
+                    if (isAdmin) {
+                        adminActions = `
+                            <div class="admin-actions">
+                                <button class="admin-btn edit-btn" data-id="${application.id}">编辑</button>
+                                <button class="admin-btn delete-btn" data-id="${application.id}">删除</button>
+                            </div>
+                        `;
+                    }
+                    
+                    applicationItem.innerHTML = `
+                        <div class="application-img">
+                            <img src="${application.image || 'images/default-application.jpg'}" alt="${application.title}">
+                        </div>
+                        <div class="application-content">
+                            <div class="application-date">${formattedDate}</div>
+                            <h3 class="application-title">${application.title}</h3>
+                            <p class="application-excerpt">${application.excerpt}</p>
+                            <a href="application-detail.html?id=${application.id}" class="btn btn-outline-primary">查看详情</a>
+                            ${adminActions}
+                        </div>
+                    `;
+                    
+                    applicationContainer.appendChild(applicationItem);
+                });
+                
+                // 添加编辑和删除按钮的事件监听
+                if (isAdmin) {
+                    document.querySelectorAll('.edit-btn').forEach(btn => {
+                        btn.addEventListener('click', function(e) {
+                            e.stopPropagation();
+                            editApplication(this.getAttribute('data-id'));
+                        });
+                    });
+                    
+                    document.querySelectorAll('.delete-btn').forEach(btn => {
+                        btn.addEventListener('click', function(e) {
+                            e.stopPropagation();
+                            showDeleteModal(this.getAttribute('data-id'));
+                        });
+                    });
+                }
+            }
+            
+            // 编辑应用案例
+            function editApplication(id) {
+                const application = applications.find(a => a.id === id);
+                if (!application) return;
+                
+                postModalTitle.textContent = '编辑应用案例';
+                editApplicationId.value = id;
+                document.getElementById('postTitle').value = application.title;
+                document.getElementById('postDate').value = application.date;
+                document.getElementById('postExcerpt').value = application.excerpt;
+                document.getElementById('postContent').value = application.content || '';
+                
+                // 重置图片上传
+                postImage.value = '';
+                imagePreview.style.display = 'none';
+                
+                // 如果有图片，显示预览
+                if (application.image) {
+                    previewImage.src = application.image;
+                    imagePreview.style.display = 'block';
+                }
+                
+                postModal.style.display = 'flex';
+            }
+            
+            // 显示删除确认模态框
+            function showDeleteModal(id) {
+                deleteApplicationId.value = id;
+                deleteModal.style.display = 'flex';
+            }
+            
+            // 初始化页面
+            async function initPage() {
+                try {
+                    // 首先检查管理员状态
+                    await checkAdminStatus();
+                    
+                    // 然后获取应用案例数据
+                    applications = await fetchApplications();
+                    renderApplications();
+                    
+                    // 设置默认日期为今天
+                    const today = new Date();
+                    const formattedDate = today.toISOString().substr(0, 10);
+                    document.getElementById('postDate').value = formattedDate;
+                } catch (error) {
+                    console.error('初始化页面失败:', error);
+                    alert('加载应用案例数据失败，请刷新页面重试');
+                }
+            }
+            
+            // 上传图片
+            async function uploadImage(file) {
+                const formData = new FormData();
+                formData.append('image', file);
+                
+                try {
+                    const response = await fetch('upload_image.php', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error('上传失败');
+                    }
+                    
+                    const result = await response.json();
+                    return result.imageUrl;
+                } catch (error) {
+                    console.error('图片上传失败:', error);
+                    throw error;
+                }
+            }
+            
+            // 初始化
+            initPage();
+            
+            // 1. 应用案例项点击事件
+            applicationContainer.addEventListener('click', function(e) {
+                // 如果是管理员且点击了管理按钮，不处理点击事件
+                if (isAdmin && (e.target.classList.contains('admin-btn') || e.target.closest('.admin-btn'))) {
+                    return;
+                }
+                
+                // 如果是应用案例项点击
+                const applicationItem = e.target.closest('.application-item');
+                if (applicationItem) {
+                    const href = applicationItem.getAttribute('data-href');
+                    if (href && href !== '#') {
+                        window.location.href = href;
+                    }
+                }
+            });
+            
+            // 2. 快捷发布按钮点击事件
+            quickPostBtn.addEventListener('click', async function() {
+                // 检查管理员状态
+                const isAdmin = await checkAdminStatus();
+                
+                if (!isAdmin) {
+                    // 跳转到登录页
+                    window.location.href = 'admin_login.html';
+                    return;
+                }
+                
+                // 直接进入发布模式
+                postModalTitle.textContent = '发布新应用案例';
+                editApplicationId.value = '';
+                
+                // 设置默认日期为今天
+                const today = new Date();
+                const formattedDate = today.toISOString().substr(0, 10);
+                document.getElementById('postDate').value = formattedDate;
+                
+                // 清空其他字段
+                document.getElementById('postTitle').value = '';
+                document.getElementById('postImage').value = '';
+                document.getElementById('postExcerpt').value = '';
+                document.getElementById('postContent').value = '';
+                imagePreview.style.display = 'none';
+                
+                postModal.style.display = 'flex';
+            });
+            
+            // 3. 登出按钮点击事件
+            logoutBtn.addEventListener('click', adminLogout);
+            
+            // 4. 取消发布
+            cancelPost.addEventListener('click', function() {
+                postModal.style.display = 'none';
+            });
+            
+            // 5. 提交发布/编辑
+            submitPost.addEventListener('click', async function() {
+                const title = document.getElementById('postTitle').value;
+                const date = document.getElementById('postDate').value;
+                const excerpt = document.getElementById('postExcerpt').value;
+                const content = document.getElementById('postContent').value;
+                const id = editApplicationId.value;
+                const imageFile = postImage.files[0];
+                
+                if (!title || !date || !excerpt) {
+                    alert('请填写所有必填字段！');
+                    return;
+                }
+                
+                const originalText = submitPost.textContent;
+                submitPost.textContent = '处理中...';
+                submitPost.disabled = true;
+                
+                try {
+                    let imageUrl = '';
+                    
+                    // 如果有上传图片
+                    if (imageFile) {
+                        imageUrl = await uploadImage(imageFile);
+                    } else if (id) {
+                        // 编辑时如果没有新图片，保留原图片
+                        const existingApplication = applications.find(a => a.id === id);
+                        if (existingApplication) {
+                            imageUrl = existingApplication.image || '';
+                        }
+                    }
+                    
+                    if (id) {
+                        // 编辑现有应用案例
+                        const index = applications.findIndex(a => a.id === id);
+                        if (index !== -1) {
+                            applications[index] = {
+                                ...applications[index],
+                                title,
+                                date,
+                                image: imageUrl,
+                                excerpt,
+                                content
+                            };
+                        }
+                    } else {
+                        // 添加新应用案例
+                        const newId = Date.now().toString();
+                        applications.unshift({
+                            id: newId,
+                            title,
+                            date,
+                            image: imageUrl,
+                            excerpt,
+                            content
+                        });
+                    }
+                    
+                    // 保存到服务器
+                    await saveApplications();
+                    
+                    // 重置表单
+                    document.getElementById('postTitle').value = '';
+                    document.getElementById('postImage').value = '';
+                    document.getElementById('postExcerpt').value = '';
+                    document.getElementById('postContent').value = '';
+                    imagePreview.style.display = 'none';
+                    
+                    // 关闭模态框
+                    postModal.style.display = 'none';
+                    
+                    // 重新渲染应用案例列表
+                    renderApplications();
+                    
+                    alert(id ? '应用案例修改成功！' : '应用案例发布成功！');
+                } catch (error) {
+                    console.error('发布应用案例失败:', error);
+                    alert('发布应用案例时出错: ' + error.message);
+                } finally {
+                    submitPost.textContent = originalText;
+                    submitPost.disabled = false;
+                }
+            });
+            
+            // 6. 取消删除
+            cancelDelete.addEventListener('click', function() {
+                deleteModal.style.display = 'none';
+            });
+            
+            // 7. 确认删除
+            confirmDelete.addEventListener('click', async function() {
+                const id = deleteApplicationId.value;
+                if (!id) return;
+                
+                const originalText = confirmDelete.textContent;
+                confirmDelete.textContent = '删除中...';
+                confirmDelete.disabled = true;
+                
+                try {
+                    // 从数组中删除应用案例
+                    const newApplications = applications.filter(a => a.id !== id);
+                    
+                    // 保存到服务器
+                    const saveResult = await saveApplicationsToServer(newApplications);
+                    
+                    if (!saveResult.success) {
+                        throw new Error(saveResult.message || '删除失败');
+                    }
+                    
+                    // 只有保存成功后才更新本地数据
+                    applications = newApplications;
+                    
+                    // 关闭模态框
+                    deleteModal.style.display = 'none';
+                    
+                    // 重新渲染应用案例列表
+                    renderApplications();
+                    
+                    alert('应用案例删除成功！');
+                } catch (error) {
+                    console.error('删除失败:', error);
+                    alert('删除应用案例时出错: ' + error.message);
+                    // 如果保存失败，重新获取最新数据
+                    applications = await fetchApplications();
+                    renderApplications();
+                } finally {
+                    confirmDelete.textContent = originalText;
+                    confirmDelete.disabled = false;
+                }
+            });
+            
+            // 8. 图片预览功能
+            postImage.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        previewImage.src = e.target.result;
+                        imagePreview.style.display = 'block';
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    imagePreview.style.display = 'none';
+                }
+            });
+        });
+        // 鼠标点击特效
+        document.addEventListener('click', function(e) {
+            // 创建特效元素
+            const effect = document.createElement('div');
+            effect.className = 'click-effect';
+            
+            // 设置位置
+            effect.style.left = e.clientX + 'px';
+            effect.style.top = e.clientY + 'px';
+            
+            // 添加到页面
+            document.body.appendChild(effect);
+            
+            // 动画结束后移除元素
+            setTimeout(() => {
+                effect.remove();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

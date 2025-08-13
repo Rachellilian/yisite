@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>应用案例详情 - 企业名称</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", sans-serif; }
+        body { background-color: #f5f5f5; color: #333; }
+        .header { background-color: #fff; padding: 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .logo-container {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        .logo {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .nav { display: flex; justify-content: center; background-color: #1e88e5; padding: 0; flex-wrap: wrap; }
+        .nav a { color: white; text-decoration: none; padding: 15px 20px; font-size: 16px; white-space: nowrap; transition: background 0.3s; position: relative; }
+        .nav a:hover { background-color: #1565c0; }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 15px; }
+        .application-header { margin-bottom: 30px; }
+        .application-title { font-size: 28px; margin-bottom: 15px; }
+        .application-meta { color: #666; margin-bottom: 20px; }
+        .application-media { 
+            width: 100%;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .application-media img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+        }
+        .application-content { 
+            line-height: 1.8; 
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+        .back-btn { 
+            margin-top: 30px; 
+            display: inline-block;
+        }
+        .alert { margin: 20px 0; }
+        /* 鼠标点击特效样式 */
+.click-effect {
+    position: fixed;
+    width: 59.5px;
+    height: 50px;
+    pointer-events: none;
+    background-image: url('images/logo1.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    animation: clickAnimation 1s ease-out forwards;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.8;
+    z-index: 9999;
+}
+
+@keyframes clickAnimation {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0;
+    }
+}
+        /* 管理员按钮样式 */
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .edit-btn {
+            background-color: #ffc107;
+            border: none;
+            color: #212529;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .delete-btn {
+            background-color: #dc3545;
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        /* 管理员状态栏 */
+        #adminStatusBar {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: #f0f0f0;
+            padding: 5px 10px;
+            border-radius: 4px;
+            display: none;
+            z-index: 9999;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        #logoutBtn {
+            margin-left: 8px;
+            padding: 2px 6px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        #logoutBtn:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <a href="index.html"><img src="images/logo.png" alt="企业LOGO" class="logo"></a>
+        </div>
+    </header>
+    
+    <nav class="nav">
+        <a href="index.html">首页</a>
+        <a href="about.html">公司简介</a>
+        <a href="products.html">产品中心</a>
+        <a href="application.html" class="active">行业应用</a>
+        <a href="news.html">文章中心</a>
+        <a href="jobs.html">人才招聘</a>
+        <a href="contact.html">联系我们</a>
+    </nav>
+    
+    <div class="container">
+        <div id="applicationContainer">
+            <!-- 应用案例内容将通过JavaScript动态加载 -->
+        </div>
+        <a href="application.html" class="btn btn-primary back-btn">返回应用案例列表</a>
+        
+        <!-- 管理员操作按钮 -->
+        <div id="adminActions" class="admin-actions" style="display: none;">
+            <button class="edit-btn" id="editApplicationBtn">编辑案例</button>
+            <button class="delete-btn" id="deleteApplicationBtn">删除案例</button>
+        </div>
+    </div>
+    
+    <!-- 管理员状态栏 -->
+    <div id="adminStatusBar">
+        管理员: <span id="adminEmail"></span>
+        <button id="logoutBtn">退出</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取DOM元素
+            const applicationContainer = document.getElementById('applicationContainer');
+            const adminActions = document.getElementById('adminActions');
+            const adminStatusBar = document.getElementById('adminStatusBar');
+            const adminEmail = document.getElementById('adminEmail');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const editApplicationBtn = document.getElementById('editApplicationBtn');
+            const deleteApplicationBtn = document.getElementById('deleteApplicationBtn');
+            
+            // 从URL获取应用案例ID
+            const urlParams = new URLSearchParams(window.location.search);
+            const applicationId = urlParams.get('id');
+            
+            // 应用案例数据
+            let application = null;
+            let isAdmin = false;
+            
+            // 检查管理员状态
+            async function checkAdminStatus() {
+                try {
+                    const response = await fetch('auth.php?action=check');
+                    if (!response.ok) {
+                        return false;
+                    }
+                    const result = await response.json();
+                    isAdmin = result.success;
+                    
+                    // 更新管理员状态栏
+                    if (isAdmin) {
+                        adminEmail.textContent = result.email || '管理员';
+                        adminStatusBar.style.display = 'block';
+                        adminActions.style.display = 'flex';
+                    } else {
+                        adminStatusBar.style.display = 'none';
+                        adminActions.style.display = 'none';
+                    }
+                    
+                    return isAdmin;
+                } catch (error) {
+                    console.error('验证管理员状态失败:', error);
+                    isAdmin = false;
+                    adminStatusBar.style.display = 'none';
+                    adminActions.style.display = 'none';
+                    return false;
+                }
+            }
+            
+            // 登出功能
+            async function adminLogout() {
+                try {
+                    await fetch('auth.php?action=logout');
+                    isAdmin = false;
+                    adminStatusBar.style.display = 'none';
+                    adminActions.style.display = 'none';
+                } catch (error) {
+                    console.error('登出失败:', error);
+                }
+            }
+            
+            // 获取应用案例详情
+            async function fetchApplicationDetails(id) {
+                try {
+                    const response = await fetch(`get_applications.php?id=${id}`);
+                    if (!response.ok) {
+                        throw new Error('获取应用案例失败');
+                    }
+                    const data = await response.json();
+                    
+                    // 如果返回的是数组，找到匹配的ID
+                    if (Array.isArray(data)) {
+                        return data.find(app => app.id === id) || {
+                            id: id,
+                            title: '应用案例详情',
+                            date: new Date().toISOString().split('T')[0],
+                            image: '',
+                            excerpt: '暂无摘要',
+                            content: '暂无详细内容'
+                        };
+                    }
+                    
+                    // 如果返回的是单个对象
+                    return data;
+                } catch (error) {
+                    console.error('获取应用案例详情失败:', error);
+                    return {
+                        id: id,
+                        title: '应用案例详情',
+                        date: new Date().toISOString().split('T')[0],
+                        image: '',
+                        excerpt: '暂无摘要',
+                        content: '暂无详细内容'
+                    };
+                }
+            }
+            
+            // 渲染应用案例详情
+            async function renderApplicationDetails() {
+                if (!applicationId) {
+                    applicationContainer.innerHTML = `
+                        <div class="alert alert-danger">未指定应用案例ID</div>
+                    `;
+                    return;
+                }
+                
+                application = await fetchApplicationDetails(applicationId);
+                
+                if (!application) {
+                    applicationContainer.innerHTML = `
+                        <div class="alert alert-danger">未找到指定应用案例</div>
+                    `;
+                    return;
+                }
+                
+                // 格式化日期
+                const formattedDate = new Date(application.date).toLocaleDateString('zh-CN', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit'
+                }).replace(/\//g, '-');
+                
+                // 渲染应用案例内容
+                applicationContainer.innerHTML = `
+                    <div class="application-header">
+                        <h1 class="application-title">${application.title}</h1>
+                        <div class="application-meta">更新时间: ${formattedDate}</div>
+                    </div>
+                    ${application.image ? `<div class="application-media"><img src="${application.image}" alt="${application.title}"></div>` : ''}
+                    <div class="application-content">
+                        <h3>案例摘要</h3>
+                        <p>${application.excerpt || '暂无摘要'}</p>
+                        
+                        <h3>案例详情</h3>
+                        <p>${application.content || '暂无详细内容'}</p>
+                    </div>
+                `;
+            }
+            
+            // 编辑应用案例
+            function editApplication() {
+                window.location.href = `application.html?edit=${application.id}`;
+            }
+            
+            // 删除应用案例
+            async function deleteApplication() {
+                if (!confirm('确定要删除这个应用案例吗？此操作无法撤销。')) {
+                    return;
+                }
+                
+                try {
+                    const response = await fetch(`delete_application.php?id=${application.id}`, {
+                        method: 'DELETE'
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (!response.ok || !result.success) {
+                        throw new Error(result.message || '删除失败');
+                    }
+                    
+                    // 跳转回应用案例列表
+                    window.location.href = 'application.html';
+                } catch (error) {
+                    console.error('删除失败:', error);
+                    alert('删除应用案例时出错: ' + error.message);
+                }
+            }
+            
+            // 初始化页面
+            async function initPage() {
+                // 检查管理员状态
+                await checkAdminStatus();
+                
+                // 获取并渲染应用案例详情
+                await renderApplicationDetails();
+                
+                // 添加按钮事件
+                editApplicationBtn.addEventListener('click', editApplication);
+                deleteApplicationBtn.addEventListener('click', deleteApplication);
+                logoutBtn.addEventListener('click', adminLogout);
+            }
+            
+            // 初始化
+            initPage();
+        });
+        // 鼠标点击特效
+document.addEventListener('click', function(e) {
+    // 创建特效元素
+    const effect = document.createElement('div');
+    effect.className = 'click-effect';
+    
+    // 设置位置
+    effect.style.left = e.clientX + 'px';
+    effect.style.top = e.clientY + 'px';
+    
+    // 添加到页面
+    document.body.appendChild(effect);
+    
+    // 动画结束后移除元素
+    setTimeout(() => {
+        effect.remove();
+    }, 1000);
+});
+    </script>
+</body>
+</html>

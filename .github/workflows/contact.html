@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系我们 - 企业名称</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* 与首页完全相同的CSS样式 */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", sans-serif; }
+        body { background-color: #f5f5f5; color: #333; }
+        .header { background-color: #fff; padding: 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .logo-container { 
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        .logo { 
+            width: 100%; 
+            height: auto; 
+            display: block;
+        }
+        .nav { display: flex; justify-content: center; background-color: #1e88e5; padding: 0; flex-wrap: wrap; }
+        .nav a { color: white; text-decoration: none; padding: 15px 20px; font-size: 16px; white-space: nowrap; transition: background 0.3s; position: relative; }
+        .nav a {
+            position: relative;
+            overflow: hidden;
+        }
+        .nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: rgba(255,255,255,0.7);
+            transition: width 0.3s ease;
+        }
+        .nav a:hover::before {
+            width: 100%;
+        }
+        .nav a.active::before {
+            width: 100%;
+            background-color: white;
+        }
+        /* 移除原有的::after样式 */
+        .nav a::after {
+            display: none !important;
+        }
+        .nav a:hover { background-color: #1565c0; }
+        .nav a::after { content: ""; position: absolute; right: 0; top: 50%; transform: translateY(-50%); height: 60%; width: 1px; background: rgba(255,255,255,0.3); }
+        .nav a:last-child::after { display: none; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        .section-title { text-align: center; margin: 40px 0 30px; font-size: 28px; color: #1e88e5; position: relative; padding-bottom: 15px; }
+        .section-title::after { content: ""; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 80px; height: 3px; background: #1e88e5; }
+        .footer { background-color: #2c3e50; color: white; padding: 50px 0 20px; margin-top: 60px; }
+         /* 原有样式保持不变，添加以下内容 */
+    .contact-image {
+        height: 100%;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        background-color: #f5f5f5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .contact-image img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+    .upload-image-btn {
+        margin-top: 10px;
+        background-color: #1e88e5;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    .upload-image-btn:hover {
+        background-color: #1565c0;
+    }
+    .contact-form {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    padding: 30px;
+    margin-top: 40px;
+}
+
+.contact-form .form-label {
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.contact-form .form-control, 
+.contact-form .form-select {
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    margin-bottom: 15px;
+}
+
+.contact-form textarea.form-control {
+    min-height: 150px;
+}
+/* 鼠标点击特效样式 */
+.click-effect {
+    position: fixed;
+    width: 59.5px;
+    height: 50px;
+    pointer-events: none;
+    background-image: url('images/logo1.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    animation: clickAnimation 1s ease-out forwards;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.8;
+    z-index: 9999;
+}
+
+@keyframes clickAnimation {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0;
+    }
+}
+        /* 快捷发布按钮样式 */
+        .quick-post-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #1e88e5;
+            color: white;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        .quick-post-btn:hover {
+            background-color: #1565c0;
+            transform: scale(1.1);
+        }
+
+        /* 管理员状态栏 */
+        #adminStatusBar {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: #f0f0f0;
+            padding: 5px 10px;
+            border-radius: 4px;
+            display: none;
+            z-index: 9999;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        #logoutBtn {
+            margin-left: 8px;
+            padding: 2px 6px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        #logoutBtn:hover {
+            background: #c82333;
+        }
+        
+        /* 联系我们特有样式 */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 40px 0;
+        }
+        .contact-info {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        .contact-info h3 {
+            color: #1e88e5;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e3f2fd;
+        }
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        .contact-icon {
+            font-size: 24px;
+            color: #1e88e5;
+            margin-right: 15px;
+            margin-top: 3px;
+        }
+        .contact-text h4 {
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+        .contact-text p {
+            color: #666;
+            margin-bottom: 0;
+        }
+        .contact-image-container {
+            height: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .contact-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* 编辑按钮样式 */
+        .edit-contact-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #1e88e5;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 5px 10px;
+            cursor: pointer;
+            display: none;
+        }
+        .contact-info:hover .edit-contact-btn {
+            display: block;
+        }
+        
+        /* 编辑模态框样式 */
+        .edit-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+        }
+        .edit-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .form-group textarea {
+            min-height: 100px;
+        }
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        .image-preview {
+            max-width: 100%;
+            max-height: 200px;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        @media (max-width: 992px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            .contact-image-container {
+                height: 400px;
+            }
+        }
+        @media (max-width: 768px) {
+            .quick-post-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 与首页完全相同的导航栏 -->
+<header class="header">
+    <div class="logo-container">
+        <a href="index.html"><img src="images/logo.png" alt="企业LOGO" class="logo"></a>
+    </div>
+</header>
+    
+    <nav class="nav">
+        <a href="index.html">首页</a>
+        <a href="about.html">公司简介</a>
+        <a href="index.html#products-section">产品中心</a>
+        <a href="application.html">行业应用</a>
+        <a href="news.html">文章中心</a>
+        <a href="jobs.html">人才招聘</a>
+        <a href="contact.html" class="active">联系我们</a>
+    </nav>
+    
+    <div class="container" style="padding: 40px 0;">
+        <h2 class="section-title">联系我们</h2>
+        
+        <div class="contact-container">
+            <div class="contact-info" id="contactInfoContainer">
+                <h3>联系方式</h3>
+                <button class="edit-contact-btn" id="editContactBtn">编辑</button>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="bi bi-geo-alt-fill"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h4>公司地址</h4>
+                        <p id="contactAddress">XX省XX市XX区XX路XX号科技园A栋8层</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="bi bi-telephone-fill"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h4>联系电话</h4>
+                        <p id="contactPhone">400-123-4567</p>
+                        <p id="contactHours">工作日 9:00-18:00</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="bi bi-envelope-fill"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h4>电子邮箱</h4>
+                        <p id="contactEmail1">info@company.com</p>
+                        <p id="contactEmail2">sales@company.com</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h4>社交媒体</h4>
+                        <p id="contactWechat">微信公众号：company123</p>
+                        <p id="contactTiktok">抖音号：company123</p>
+                        <p id="contactweibo">微博：company123</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-image-container">
+                <img id="contactImage" src="images/default-contact.jpg" alt="公司位置">
+            </div>
+        </div>
+        
+<!-- 联系我们表单部分 -->
+<div class="contact-form">
+    <h3 class="section-title" style="margin-top: 0;">留言给我们</h3>
+    <form action="https://formsubmit.co/947690705@qq.com" method="POST" id="contactForm">
+        <input type="hidden" name="_subject" value="新留言咨询">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_captcha" value="false">
+        
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label for="contactName" class="form-label">姓名</label>
+                <input type="text" class="form-control" id="contactName" name="name" required>
+            </div>
+            <div class="col-md-6">
+                <label for="contactPhone" class="form-label">联系电话</label>
+                <input type="tel" class="form-control" id="contactPhone" name="phone" required>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label for="contactEmail" class="form-label">电子邮箱</label>
+            <input type="email" class="form-control" id="contactEmail" name="email" required>
+        </div>
+        <div class="mb-3">
+            <label for="contactSubject" class="form-label">主题</label>
+            <select class="form-select" id="contactSubject" name="subject" required>
+                <option value="">请选择主题</option>
+                <option value="产品咨询">产品咨询</option>
+                <option value="技术支持">技术支持</option>
+                <option value="商务合作">商务合作</option>
+                <option value="其他问题">其他问题</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="contactMessage" class="form-label">留言内容</label>
+            <textarea class="form-control" id="contactMessage" name="message" rows="5" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">提交留言</button>
+        
+        <div id="contactSuccess" class="alert alert-success mt-3" style="display: none;">
+            留言已提交成功！我们会尽快联系您。
+        </div>
+    </form>
+</div>
+
+    
+    <!-- 与首页完全相同的页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h3>关于我们</h3>
+                    <p>我们公司成立于2016年，是一家专业单绞，双绞，管绞，预扭，等电线电缆制造专用设备商，我们秉持着以客户为本，客户至上，合作共赢的原则竭诚为您服务。</p>
+                </div>
+                <div class="col-md-4">
+                    <h3>快速链接</h3>
+                    <a href="index.html">首页</a>
+                    <a href="about.html">公司简介</a>
+                    <a href="index.html#products-section">产品中心</a>
+                    <a href="application.html">行业应用</a>
+                </div>
+                <div class="col-md-4">
+                    <h3>联系方式</h3>
+                    <p>电话：13632680468</p>
+                    <p>邮箱：947690705@qq.com</p>
+                    <p>地址：广东省东莞市虎门镇北栅华深科技园</p>
+                </div>
+            </div>
+            <div class="copyright" style="margin-top: 30px; text-align: center;">
+                <p>© 2025 易丝特精密设备（东莞）有限公司 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Bootstrap图标库 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <!-- 快捷发布按钮 -->
+    <div class="quick-post-btn" id="quickPostBtn">
+        <i class="bi bi-plus-lg"></i>
+    </div>
+
+    <!-- 管理员状态栏 -->
+    <div id="adminStatusBar">
+        管理员: <span id="adminEmail"></span>
+        <button id="logoutBtn">退出</button>
+    </div>
+
+    <!-- 编辑联系信息模态框 -->
+    <div class="edit-modal" id="editContactModal">
+        <div class="edit-form">
+            <h3 class="text-center mb-4">编辑联系信息</h3>
+            <form id="contactEditForm">
+                <div class="form-group">
+                    <label for="editAddress">公司地址</label>
+                    <input type="text" id="editAddress" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPhone">联系电话</label>
+                    <input type="text" id="editPhone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="editHours">工作时间</label>
+                    <input type="text" id="editHours" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="editEmail1">电子邮箱1</label>
+                    <input type="email" id="editEmail1" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="editEmail2">电子邮箱2</label>
+                    <input type="email" id="editEmail2" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="editWechat">微信公众号</label>
+                    <input type="text" id="editWechat" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="editTiktok">抖音号</label>
+                    <input type="text" id="editTiktok" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="editweibo">微博</label>
+                    <input type="text" id="editweibo" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="editImage">公司位置图片</label>
+                    <input type="file" id="editImage" class="form-control" accept="image/*">
+                    <img id="imagePreview" class="image-preview" alt="图片预览">
+                    <input type="hidden" id="currentImage" value="">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelEditContact">取消</button>
+                    <button type="submit" class="btn btn-primary" id="saveContact">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+        // 获取DOM元素
+        const quickPostBtn = document.getElementById('quickPostBtn');
+        const adminStatusBar = document.getElementById('adminStatusBar');
+        const adminEmail = document.getElementById('adminEmail');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const editContactBtn = document.getElementById('editContactBtn');
+        const editContactModal = document.getElementById('editContactModal');
+        const cancelEditContact = document.getElementById('cancelEditContact');
+        const saveContact = document.getElementById('saveContact');
+        const contactEditForm = document.getElementById('contactEditForm');
+        const imageInput = document.getElementById('editImage');
+        const imagePreview = document.getElementById('imagePreview');
+        const currentImage = document.getElementById('currentImage');
+        const contactImage = document.getElementById('contactImage');
+        
+        let isAdmin = false;
+document.addEventListener('DOMContentLoaded', function() {
+    const contactForm = document.getElementById('contactForm');
+    const contactSuccess = document.getElementById('contactSuccess');
+    
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            // 验证表单
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const message = document.getElementById('contactMessage').value;
+            
+            if (!name || !email || !message) {
+                alert('请填写所有必填字段');
+                e.preventDefault();
+                return;
+            }
+            
+            // 显示成功消息
+            contactSuccess.style.display = 'block';
+            
+            // 5秒后隐藏成功消息
+            setTimeout(() => {
+                contactSuccess.style.display = 'none';
+            }, 5000);
+        });
+    }
+});
+        // 检查管理员状态
+        async function checkAdminStatus() {
+            try {
+                const response = await fetch('auth.php?action=check');
+                if (!response.ok) {
+                    return false;
+                }
+                const result = await response.json();
+                isAdmin = result.success;
+                
+                // 更新管理员状态栏
+                if (isAdmin) {
+                    adminEmail.textContent = result.email || '管理员';
+                    adminStatusBar.style.display = 'block';
+                    quickPostBtn.style.display = 'flex';
+                    editContactBtn.style.display = 'block';
+                } else {
+                    adminStatusBar.style.display = 'none';
+                    quickPostBtn.style.display = 'flex';
+                    editContactBtn.style.display = 'none';
+                }
+                
+                return isAdmin;
+            } catch (error) {
+                console.error('验证管理员状态失败:', error);
+                isAdmin = false;
+                adminStatusBar.style.display = 'none';
+                quickPostBtn.style.display = 'flex';
+                editContactBtn.style.display = 'none';
+                return false;
+            }
+        }
+        
+        // 登出功能
+        async function adminLogout() {
+            try {
+                await fetch('auth.php?action=logout');
+                isAdmin = false;
+                adminStatusBar.style.display = 'none';
+                editContactBtn.style.display = 'none';
+            } catch (error) {
+                console.error('登出失败:', error);
+            }
+        }
+        
+        // 加载联系信息
+        async function loadContactInfo() {
+            try {
+                const response = await fetch('get_contact.php');
+                if (!response.ok) {
+                    throw new Error('获取联系信息失败');
+                }
+                const data = await response.json();
+                
+                // 更新页面显示
+                if (data.contacts && data.contacts.length > 0) {
+                    const contact = data.contacts[0];
+                    document.getElementById('contactAddress').textContent = contact.address || 'XX省XX市XX区XX路XX号科技园A栋8层';
+                    document.getElementById('contactPhone').textContent = contact.phone || '400-123-4567';
+                    document.getElementById('contactHours').textContent = contact.hours || '工作日 9:00-18:00';
+                    document.getElementById('contactEmail1').textContent = contact.email1 || 'info@company.com';
+                    document.getElementById('contactEmail2').textContent = contact.email2 || 'sales@company.com';
+                    document.getElementById('contactWechat').textContent = `微信公众号：${contact.wechat || 'company123'}`;
+                    document.getElementById('contactTiktok').textContent = `抖音号：${contact.tiktok || 'company123'}`;
+                    document.getElementById('contactweibo').textContent = `微博：${contact.weibo || 'company123'}`;
+                }
+                
+                // 更新图片
+                if (data.image) {
+                    contactImage.src = data.image;
+                } else {
+                    contactImage.src = 'images/default-contact.jpg';
+                }
+                
+                return data;
+            } catch (error) {
+                console.error('加载联系信息失败:', error);
+                return {
+                    contacts: [{
+                        address: 'XX省XX市XX区XX路XX号科技园A栋8层',
+                        phone: '400-123-4567',
+                        hours: '工作日 9:00-18:00',
+                        email1: 'info@company.com',
+                        email2: 'sales@company.com',
+                        wechat: 'company123',
+                        tiktok: 'company123',
+                        weibo: 'company123'
+                    }],
+                    image: 'images/default-contact.jpg'
+                };
+            }
+        }
+        
+        // 上传图片
+        async function uploadImage(file) {
+            const formData = new FormData();
+            formData.append('image', file);
+            
+            try {
+                const response = await fetch('upload_contact_image.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || '图片上传失败');
+                }
+                
+                return result.imageUrl;
+            } catch (error) {
+                console.error('图片上传失败:', error);
+                throw error;
+            }
+        }
+        
+        // 保存联系信息
+        async function saveContactInfo(contactData) {
+            try {
+                const response = await fetch('save_contact.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(contactData)
+                });
+                
+                const result = await response.json();
+                
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || '保存联系信息失败');
+                }
+                
+                return result;
+            } catch (error) {
+                console.error('保存联系信息失败:', error);
+                throw error;
+            }
+        }
+        
+        // 初始化页面
+        async function initPage() {
+            // 检查管理员状态
+            await checkAdminStatus();
+            
+            // 加载联系信息
+            await loadContactInfo();
+        }
+        
+        // 初始化
+        initPage();
+        
+        // 图片上传预览
+        imageInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    imagePreview.src = event.target.result;
+                    imagePreview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // 快捷发布按钮点击事件
+        quickPostBtn.addEventListener('click', async function() {
+            // 检查管理员状态
+            const isAdmin = await checkAdminStatus();
+            
+            if (!isAdmin) {
+                // 跳转到登录页
+                window.location.href = 'admin_login.html';
+                return;
+            }
+            
+            // 如果是管理员，打开编辑模态框
+            const contactData = await loadContactInfo();
+            const contact = contactData.contacts.length > 0 ? contactData.contacts[0] : {};
+            
+            // 填充表单
+            document.getElementById('editAddress').value = contact.address || '';
+            document.getElementById('editPhone').value = contact.phone || '';
+            document.getElementById('editHours').value = contact.hours || '';
+            document.getElementById('editEmail1').value = contact.email1 || '';
+            document.getElementById('editEmail2').value = contact.email2 || '';
+            document.getElementById('editWechat').value = contact.wechat || '';
+            document.getElementById('editTiktok').value = contact.tiktok || '';
+            document.getElementById('editweibo').value = contact.weibo || '';
+            currentImage.value = contactData.image || '';
+            
+            // 显示图片预览
+            if (contactData.image) {
+                imagePreview.src = contactData.image;
+                imagePreview.style.display = 'block';
+            } else {
+                imagePreview.style.display = 'none';
+            }
+            
+            // 显示模态框
+            editContactModal.style.display = 'flex';
+        });
+        
+        // 编辑联系信息按钮点击事件
+        editContactBtn.addEventListener('click', async function() {
+            const contactData = await loadContactInfo();
+            const contact = contactData.contacts.length > 0 ? contactData.contacts[0] : {};
+            
+            // 填充表单
+            document.getElementById('editAddress').value = contact.address || '';
+            document.getElementById('editPhone').value = contact.phone || '';
+            document.getElementById('editHours').value = contact.hours || '';
+            document.getElementById('editEmail1').value = contact.email1 || '';
+            document.getElementById('editEmail2').value = contact.email2 || '';
+            document.getElementById('editWechat').value = contact.wechat || '';
+            document.getElementById('editTiktok').value = contact.tiktok || '';
+            document.getElementById('editweibo').value = contact.weibo || '';
+            currentImage.value = contactData.image || '';
+            
+            // 显示图片预览
+            if (contactData.image) {
+                imagePreview.src = contactData.image;
+                imagePreview.style.display = 'block';
+            } else {
+                imagePreview.style.display = 'none';
+            }
+            
+            // 显示模态框
+            editContactModal.style.display = 'flex';
+        });
+        
+        // 取消编辑联系信息
+        cancelEditContact.addEventListener('click', function() {
+            editContactModal.style.display = 'none';
+        });
+        
+        // 保存联系信息
+        contactEditForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const originalText = saveContact.textContent;
+            saveContact.textContent = '保存中...';
+            saveContact.disabled = true;
+            
+            try {
+                let imageUrl = currentImage.value;
+                
+                // 如果有新图片上传
+                if (imageInput.files && imageInput.files[0]) {
+                    try {
+                        imageUrl = await uploadImage(imageInput.files[0]);
+                    } catch (uploadError) {
+                        console.error('图片上传失败:', uploadError);
+                        throw new Error('图片上传失败，请重试');
+                    }
+                }
+                
+                const contactData = {
+                    contacts: [{
+                        address: document.getElementById('editAddress').value,
+                        phone: document.getElementById('editPhone').value,
+                        hours: document.getElementById('editHours').value,
+                        email1: document.getElementById('editEmail1').value,
+                        email2: document.getElementById('editEmail2').value,
+                        wechat: document.getElementById('editWechat').value,
+                        tiktok: document.getElementById('editTiktok').value,
+                        weibo: document.getElementById('editweibo').value
+                    }],
+                    image: imageUrl
+                };
+                
+                // 保存到服务器
+                const saveResponse = await fetch('save_contact.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(contactData)
+                });
+                
+                // 检查响应是否是JSON
+                const contentType = saveResponse.headers.get("content-type");
+                if (!contentType || !contentType.includes("application/json")) {
+                    const text = await saveResponse.text();
+                    throw new Error(`服务器返回了非JSON响应: ${text}`);
+                }
+                
+                const result = await saveResponse.json();
+                
+                if (!saveResponse.ok || !result.success) {
+                    throw new Error(result.message || '保存联系信息失败');
+                }
+                
+                // 关闭模态框
+                editContactModal.style.display = 'none';
+                
+                // 重新加载联系信息
+                await loadContactInfo();
+                
+                alert('联系信息更新成功！');
+            } catch (error) {
+                console.error('保存联系信息失败:', error);
+                alert('保存失败: ' + (error.message || '请检查网络连接并重试'));
+            } finally {
+                saveContact.textContent = originalText;
+                saveContact.disabled = false;
+            }
+        });
+        
+        // 登出按钮点击事件
+        logoutBtn.addEventListener('click', adminLogout);
+        
+        // 留言表单提交
+        document.getElementById('messageForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // 禁用提交按钮防止重复提交
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = '提交中...';
+            submitBtn.disabled = true;
+            
+            const formData = {
+                name: document.getElementById('contact-name').value.trim(),
+                company: document.getElementById('contact-company').value.trim(),
+                phone: document.getElementById('contact-phone').value.trim(),
+                email: document.getElementById('contact-email').value.trim(),
+                subject: document.getElementById('contact-subject').value,
+                message: document.getElementById('contact-message').value.trim()
+            };
+            
+            try {
+                const response = await fetch('send_contact_message.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                // 检查响应状态
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => null);
+                    throw new Error(errorData?.message || `服务器错误: ${response.status}`);
+                }
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // 显示成功消息
+                    document.getElementById('success-message').style.display = 'block';
+                    // 重置表单
+                    this.reset();
+                    // 5秒后隐藏成功消息
+                    setTimeout(() => {
+                        document.getElementById('success-message').style.display = 'none';
+                    }, 5000);
+                } else {
+                    throw new Error(result.message || '提交留言失败');
+                }
+            } catch (error) {
+                console.error('提交留言失败:', error);
+                alert('提交失败: ' + (error.message || '请检查网络连接并重试'));
+            } finally {
+                // 恢复按钮状态
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+    });
+    // 鼠标点击特效
+document.addEventListener('click', function(e) {
+    // 创建特效元素
+    const effect = document.createElement('div');
+    effect.className = 'click-effect';
+    
+    // 设置位置
+    effect.style.left = e.clientX + 'px';
+    effect.style.top = e.clientY + 'px';
+    
+    // 添加到页面
+    document.body.appendChild(effect);
+    
+    // 动画结束后移除元素
+    setTimeout(() => {
+        effect.remove();
+    }, 1000);
+});
+    </script>
+</body>
+</html>

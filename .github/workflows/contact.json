@@ -1,0 +1,15 @@
+{
+    "contacts": [
+        {
+            "address": "111111",
+            "phone": "11111",
+            "hours": "1000",
+            "email1": "11111111111@company.com",
+            "email2": "11111111@company.com",
+            "wechat": "1111111111111",
+            "tiktok": "111111111",
+            "linkedin": "111111111111111"
+        }
+    ],
+    "image": "uploads\/contact_images\/contact_689a260c41361.png"
+}

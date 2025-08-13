@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公司简介 - 企业名称</title>
+    <!-- 引入Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        
+        body { 
+            background-color: #f5f5f5; 
+            color: #333; 
+            line-height: 1.6;
+        }
+        
+        /* 修改头部区域样式与首页一致 */
+        .header {
+            background-color: #fff;
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo-container {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        .logo {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* 导航菜单样式 - 与其他页面统一 */
+        .nav-container {
+            width: 100%;
+            padding: 0;
+            background-color: #1e88e5;
+        }
+        .nav {
+            display: flex;
+            justify-content: center;
+            background-color: #1e88e5;
+            padding: 0;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            font-size: 16px;
+            white-space: nowrap;
+            transition: background 0.3s;
+            position: relative;
+        }
+        
+        .nav a:hover {
+            background-color: #1565c0;
+        }
+        
+        .nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: rgba(255,255,255,0.7);
+            transition: width 0.3s ease;
+        }
+        
+        .nav a:hover::before {
+            width: 100%;
+        }
+        
+        .nav a.active::before {
+            width: 100%;
+            background-color: white;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .content-section {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 30px 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .team {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            margin: 30px 0;
+        }
+        
+        .team-member {
+            width: 200px;
+            margin: 15px;
+            text-align: center;
+        }
+        
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+        /* 鼠标点击特效样式 */
+.click-effect {
+    position: fixed;
+    width: 59.5px;
+    height: 50px;
+    pointer-events: none;
+    background-image: url('images/logo1.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    animation: clickAnimation 1s ease-out forwards;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.8;
+    z-index: 9999;
+}
+
+@keyframes clickAnimation {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0;
+    }
+}
+        /* 快捷发布按钮样式 */
+        .quick-post-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #1e88e5;
+            color: white;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        .quick-post-btn:hover {
+            background-color: #1565c0;
+            transform: scale(1.1);
+        }
+        
+        /* 编辑按钮样式 */
+        .edit-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #1e88e5;
+            color: white;
+            font-size: 24px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        .edit-btn:hover {
+            background-color: #1565c0;
+            transform: scale(1.1);
+        }
+        
+        /* 发布表单模态框样式 */
+        .post-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+        }
+        .post-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .form-group textarea {
+            min-height: 150px;
+        }
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        /* 管理员状态栏 */
+        #adminStatusBar {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: #f0f0f0;
+            padding: 5px 10px;
+            border-radius: 4px;
+            display: none;
+            z-index: 9999;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        #logoutBtn {
+            margin-left: 8px;
+            padding: 2px 6px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        #logoutBtn:hover {
+            background: #c82333;
+        }
+        
+        /* 图片预览样式 */
+        .image-preview {
+            border: 1px dashed #ddd;
+            padding: 10px;
+            border-radius: 4px;
+            text-align: center;
+            background-color: #f9f9f9;
+            display: none;
+        }
+        /* 页脚样式 - 与其他页面统一 */
+        .footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: #1e88e5;
+        }
+        
+        .footer-column p, 
+        .footer-column a {
+            color: #ecf0f1;
+            margin-bottom: 10px;
+            display: block;
+            line-height: 1.6;
+        }
+        
+        .footer-column a:hover {
+            color: #1e88e5;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bdc3c7;
+            font-size: 14px;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding: 0;
+                white-space: nowrap;
+            }
+            
+            .nav a {
+                padding: 15px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .logo-container {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部区域 - 修改为与首页一致 -->
+    <header class="header">
+        <div class="logo-container">
+            <a href="index.html"><img src="images/logo.png" alt="企业LOGO" class="logo"></a>
+        </div>
+    </header>
+    
+    <!-- 导航菜单 - 修改为与首页一致的容器结构 -->
+   <div class="nav-container">
+    <nav class="nav">
+        <a href="index.html">首页</a>
+        <a href="about.html">公司简介</a>
+        <a href="products.html">产品中心</a>
+        <a href="application.html">行业应用</a>
+        <a href="news.html">文章中心</a>
+        <a href="jobs.html">人才招聘</a>
+        <a href="contact.html">联系我们</a>
+    </nav>
+</div>
+    </div>
+    
+    <div class="container">
+        <div class="page-header">
+            <h1>公司简介</h1>
+            <p>了解我们的故事和团队</p>
+        </div>
+        
+        <div class="content-section">
+            <h2>公司简介</h2>
+            <p id="aboutContentText">在这里填写公司简介内容，包括成立时间、发展历程、主营业务等。</p>
+            <p>我们是一家专注于智能科技产品研发与生产的高新技术企业，成立于2010年，总部位于XX市。多年来，我们始终坚持以技术创新为核心，为客户提供优质的产品和服务。</p>
+        </div>
+        
+        <div class="content-section">
+            <h2>我们的团队</h2>
+            <div class="team" id="teamMembers">
+                <div class="team-member">
+                    <img src="images/team/team1.jpg" alt="团队成员1">
+                    <h3>总经理</h3>
+                    <p>创始人兼CEO</p>
+                </div>
+                
+                <div class="team-member">
+                    <img src="images/team/team2.jpg" alt="团队成员2">
+                    <h3>总监</h3>
+                    <p>技术总监</p>
+                </div>
+                
+                <div class="team-member">
+                    <img src="images/team/team3.jpg" alt="团队成员3">
+                    <h3>经理</h3>
+                    <p>市场总监</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2>企业文化</h2>
+            <p id="missionText">我们的使命：用科技创新改善人们的生活品质</p>
+            <p id="visionText">我们的愿景：成为行业领先的智能科技解决方案提供商</p>
+            <p id="valuesText">核心价值观：创新、诚信、协作、卓越</p>
+        </div>
+    </div>
+    
+    <!-- 页脚 - 与其他页面统一 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>关于我们</h3>
+                    <p>我们的公司成立于2016年，是一家专业单绞，双绞，管绞，预扭，等电线电缆制造专用设备商，我们秉持着以客户为本，客户至上，合作共赢的原则竭诚为您服务。</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>快速链接</h3>
+                    <a href="index.html">首页</a>
+                    <a href="about.html">公司简介</a>
+                    <a href="index.html#products-section">产品中心</a>
+                    <a href="application.html">行业应用</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>服务支持</h3>
+                    <a href="news.html">文章中心</a>
+                    <a href="jobs.html">人才招聘</a>
+                    <a href="contact.html">联系我们</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>联系我们</h3>
+                    <p>地址：广东省东莞市虎门镇北栅华深科技园</p>
+                    <p>电话：13632680468</p>
+                    <p>邮箱：947690705@qq.com</p>
+                    <p>工作时间：周一至周五 8:00-18:00</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2025 易丝特精密设备（东莞）有限公司 版权所有 </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 引入Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <!-- 快捷发布按钮 -->
+    <div class="quick-post-btn" id="quickPostBtn">
+        <i class="bi bi-pencil-fill"></i>
+    </div>
+
+    <!-- 编辑按钮 -->
+    <div class="edit-btn" id="editBtn">
+        <i class="bi bi-pencil-fill"></i>
+    </div>
+
+    <!-- 发布文章模态框 -->
+    <div class="post-modal" id="postModal">
+        <div class="post-form">
+            <h3 class="text-center mb-4">编辑公司简介</h3>
+            <div class="form-group">
+                <label for="aboutContent">公司简介内容</label>
+                <textarea id="aboutContent" class="form-control" rows="10"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="teamMember1">团队成员1</label>
+                <input type="text" id="teamMember1Name" class="form-control mb-2" placeholder="姓名">
+                <input type="text" id="teamMember1Position" class="form-control mb-2" placeholder="职位">
+                <input type="file" id="teamMember1Image" class="form-control" accept="image/*">
+                <div class="image-preview mt-2" id="teamMember1Preview" style="display: none;">
+                    <img id="previewTeamMember1" src="#" alt="预览图" style="max-width: 100px;">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="teamMember2">团队成员2</label>
+                <input type="text" id="teamMember2Name" class="form-control mb-2" placeholder="姓名">
+                <input type="text" id="teamMember2Position" class="form-control mb-2" placeholder="职位">
+                <input type="file" id="teamMember2Image" class="form-control" accept="image/*">
+                <div class="image-preview mt-2" id="teamMember2Preview" style="display: none;">
+                    <img id="previewTeamMember2" src="#" alt="预览图" style="max-width: 100px;">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="teamMember3">团队成员3</label>
+                <input type="text" id="teamMember3Name" class="form-control mb-2" placeholder="姓名">
+                <input type="text" id="teamMember3Position" class="form-control mb-2" placeholder="职位">
+                <input type="file" id="teamMember3Image" class="form-control" accept="image/*">
+                <div class="image-preview mt-2" id="teamMember3Preview" style="display: none;">
+                    <img id="previewTeamMember3" src="#" alt="预览图" style="max-width: 100px;">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="mission">公司使命</label>
+                <input type="text" id="mission" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="vision">公司愿景</label>
+                <input type="text" id="vision" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="values">核心价值观</label>
+                <input type="text" id="values" class="form-control">
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-secondary" id="cancelPost">取消</button>
+                <button class="btn btn-primary" id="submitPost">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 管理员状态栏 -->
+    <div id="adminStatusBar">
+        管理员: <span id="adminEmail"></span>
+        <button id="logoutBtn">退出</button>
+    </div>
+
+    <script>
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取DOM元素
+            const quickPostBtn = document.getElementById('quickPostBtn');
+            const editBtn = document.getElementById('editBtn');
+            const postModal = document.getElementById('postModal');
+            const cancelPost = document.getElementById('cancelPost');
+            const submitPost = document.getElementById('submitPost');
+            const aboutContent = document.getElementById('aboutContent');
+            const adminStatusBar = document.getElementById('adminStatusBar');
+            const adminEmail = document.getElementById('adminEmail');
+            const logoutBtn = document.getElementById('logoutBtn');
+            
+            // 团队成员的DOM元素
+            const teamMember1Name = document.getElementById('teamMember1Name');
+            const teamMember1Position = document.getElementById('teamMember1Position');
+            const teamMember1Image = document.getElementById('teamMember1Image');
+            const teamMember1Preview = document.getElementById('teamMember1Preview');
+            const previewTeamMember1 = document.getElementById('previewTeamMember1');
+            
+            const teamMember2Name = document.getElementById('teamMember2Name');
+            const teamMember2Position = document.getElementById('teamMember2Position');
+            const teamMember2Image = document.getElementById('teamMember2Image');
+            const teamMember2Preview = document.getElementById('teamMember2Preview');
+            const previewTeamMember2 = document.getElementById('previewTeamMember2');
+            
+            const teamMember3Name = document.getElementById('teamMember3Name');
+            const teamMember3Position = document.getElementById('teamMember3Position');
+            const teamMember3Image = document.getElementById('teamMember3Image');
+            const teamMember3Preview = document.getElementById('teamMember3Preview');
+            const previewTeamMember3 = document.getElementById('previewTeamMember3');
+            
+            const mission = document.getElementById('mission');
+            const vision = document.getElementById('vision');
+            const values = document.getElementById('values');
+            
+            // 页面内容元素
+            const aboutContentText = document.getElementById('aboutContentText');
+            const missionText = document.getElementById('missionText');
+            const visionText = document.getElementById('visionText');
+            const valuesText = document.getElementById('valuesText');
+            const teamMembers = document.getElementById('teamMembers');
+            
+            let isAdmin = false;
+            
+            // 检查管理员状态
+            async function checkAdminStatus() {
+                try {
+                    const response = await fetch('auth.php?action=check');
+                    if (!response.ok) {
+                        return false;
+                    }
+                    const result = await response.json();
+                    isAdmin = result.success;
+                    
+                    // 更新管理员状态栏
+                    if (isAdmin) {
+                        adminEmail.textContent = result.email || '管理员';
+                        adminStatusBar.style.display = 'block';
+                        quickPostBtn.style.display = 'none';
+                        editBtn.style.display = 'flex';
+                    } else {
+                        adminStatusBar.style.display = 'none';
+                        quickPostBtn.style.display = 'flex';
+                        editBtn.style.display = 'none';
+                    }
+                    
+                    return isAdmin;
+                } catch (error) {
+                    console.error('验证管理员状态失败:', error);
+                    isAdmin = false;
+                    adminStatusBar.style.display = 'none';
+                    quickPostBtn.style.display = 'flex';
+                    editBtn.style.display = 'none';
+                    return false;
+                }
+            }
+            
+            // 登出功能
+            async function adminLogout() {
+                try {
+                    await fetch('auth.php?action=logout');
+                    isAdmin = false;
+                    adminStatusBar.style.display = 'none';
+                    quickPostBtn.style.display = 'flex';
+                    editBtn.style.display = 'none';
+                } catch (error) {
+                    console.error('登出失败:', error);
+                }
+            }
+            
+            // 从服务器获取公司简介数据
+            async function fetchAboutData() {
+                try {
+                    const response = await fetch('get_about.php');
+                    if (!response.ok) {
+                        throw new Error('获取公司简介数据失败');
+                    }
+                    return await response.json();
+                } catch (error) {
+                    console.error('获取公司简介数据失败:', error);
+                    return null;
+                }
+            }
+            
+            // 保存公司简介数据到服务器
+            async function saveAboutData(data) {
+                try {
+                    const response = await fetch('save_about.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(data)
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (!response.ok || !result.success) {
+                        throw new Error(result.message || '保存公司简介失败');
+                    }
+                    
+                    return result;
+                } catch (error) {
+                    console.error('保存公司简介失败:', error);
+                    throw error;
+                }
+            }
+            
+            // 上传图片
+            async function uploadImage(file) {
+                const formData = new FormData();
+                formData.append('image', file);
+                
+                try {
+                    const response = await fetch('upload_image.php', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error('上传失败');
+                    }
+                    
+                    const result = await response.json();
+                    return result.imageUrl;
+                } catch (error) {
+                    console.error('图片上传失败:', error);
+                    throw error;
+                }
+            }
+            
+            // 渲染公司简介数据
+            async function renderAboutData() {
+                const aboutData = await fetchAboutData();
+                if (!aboutData) return;
+                
+                // 填充表单
+                aboutContent.value = aboutData.content || '';
+                mission.value = aboutData.mission || '';
+                vision.value = aboutData.vision || '';
+                values.value = aboutData.values || '';
+                
+                // 填充团队成员数据
+                if (aboutData.team && aboutData.team.length > 0) {
+                    const member1 = aboutData.team[0] || {};
+                    teamMember1Name.value = member1.name || '';
+                    teamMember1Position.value = member1.position || '';
+                    if (member1.image) {
+                        teamMember1Preview.style.display = 'block';
+                        previewTeamMember1.src = member1.image;
+                    }
+                    
+                    const member2 = aboutData.team[1] || {};
+                    teamMember2Name.value = member2.name || '';
+                    teamMember2Position.value = member2.position || '';
+                    if (member2.image) {
+                        teamMember2Preview.style.display = 'block';
+                        previewTeamMember2.src = member2.image;
+                    }
+                    
+                    const member3 = aboutData.team[2] || {};
+                    teamMember3Name.value = member3.name || '';
+                    teamMember3Position.value = member3.position || '';
+                    if (member3.image) {
+                        teamMember3Preview.style.display = 'block';
+                        previewTeamMember3.src = member3.image;
+                    }
+                }
+                
+                // 更新页面内容
+                aboutContentText.innerHTML = aboutData.content || '在这里填写公司简介内容，包括成立时间、发展历程、主营业务等。';
+                
+                teamMembers.innerHTML = '';
+                
+                if (aboutData.team && aboutData.team.length > 0) {
+                    aboutData.team.forEach(member => {
+                        if (member.name) {
+                            const memberDiv = document.createElement('div');
+                            memberDiv.className = 'team-member';
+                            memberDiv.innerHTML = `
+                                <img src="${member.image || 'images/team/default.jpg'}" alt="${member.name}">
+                                <h3>${member.name}</h3>
+                                <p>${member.position || ''}</p>
+                            `;
+                            teamMembers.appendChild(memberDiv);
+                        }
+                    });
+                }
+                
+                missionText.textContent = `我们的使命：${aboutData.mission || '用科技创新改善人们的生活品质'}`;
+                visionText.textContent = `我们的愿景：${aboutData.vision || '成为行业领先的智能科技解决方案提供商'}`;
+                valuesText.textContent = `核心价值观：${aboutData.values || '创新、诚信、协作、卓越'}`;
+            }
+            
+            // 初始化页面
+            async function initPage() {
+                try {
+                    // 检查管理员状态
+                    await checkAdminStatus();
+                    
+                    // 加载并渲染公司简介数据
+                    await renderAboutData();
+                    
+                    // 设置图片预览功能
+                    teamMember1Image.addEventListener('change', function(e) {
+                        const file = e.target.files[0];
+                        if (file) {
+                            const reader = new FileReader();
+                            reader.onload = function(e) {
+                                previewTeamMember1.src = e.target.result;
+                                teamMember1Preview.style.display = 'block';
+                            };
+                            reader.readAsDataURL(file);
+                        } else {
+                            teamMember1Preview.style.display = 'none';
+                        }
+                    });
+                    
+                    teamMember2Image.addEventListener('change', function(e) {
+                        const file = e.target.files[0];
+                        if (file) {
+                            const reader = new FileReader();
+                            reader.onload = function(e) {
+                                previewTeamMember2.src = e.target.result;
+                                teamMember2Preview.style.display = 'block';
+                            };
+                            reader.readAsDataURL(file);
+                        } else {
+                            teamMember2Preview.style.display = 'none';
+                        }
+                    });
+                    
+                    teamMember3Image.addEventListener('change', function(e) {
+                        const file = e.target.files[0];
+                        if (file) {
+                            const reader = new FileReader();
+                            reader.onload = function(e) {
+                                previewTeamMember3.src = e.target.result;
+                                teamMember3Preview.style.display = 'block';
+                            };
+                            reader.readAsDataURL(file);
+                        } else {
+                            teamMember3Preview.style.display = 'none';
+                        }
+                    });
+                } catch (error) {
+                    console.error('初始化页面失败:', error);
+                }
+            }
+            
+            // 初始化
+            initPage();
+            
+            // 快捷发布按钮点击事件
+            quickPostBtn.addEventListener('click', async function() {
+                // 检查管理员状态
+                const isAdmin = await checkAdminStatus();
+                
+                if (!isAdmin) {
+                    // 跳转到登录页
+                    window.location.href = 'admin_login.html?redirect=' + encodeURIComponent(window.location.href);
+                    return;
+                }
+                
+                // 显示编辑模态框
+                postModal.style.display = 'flex';
+            });
+            
+            // 编辑按钮点击事件
+            editBtn.addEventListener('click', function() {
+                postModal.style.display = 'flex';
+            });
+            
+            // 登出按钮点击事件
+            logoutBtn.addEventListener('click', adminLogout);
+            
+            // 取消发布
+            cancelPost.addEventListener('click', function() {
+                postModal.style.display = 'none';
+            });
+            
+            // 提交保存
+            submitPost.addEventListener('click', async function() {
+                const originalText = submitPost.textContent;
+                submitPost.textContent = '保存中...';
+                submitPost.disabled = true;
+                
+                try {
+                    // 收集表单数据
+                    const aboutData = {
+                        content: aboutContent.value,
+                        mission: mission.value,
+                        vision: vision.value,
+                        values: values.value,
+                        team: []
+                    };
+                    
+                    // 处理团队成员1
+                    if (teamMember1Name.value) {
+                        const member1 = {
+                            name: teamMember1Name.value,
+                            position: teamMember1Position.value
+                        };
+                        
+                        if (teamMember1Image.files[0]) {
+                            member1.image = await uploadImage(teamMember1Image.files[0]);
+                        } else if (previewTeamMember1.src && previewTeamMember1.src !== '#') {
+                            member1.image = previewTeamMember1.src;
+                        }
+                        
+                        aboutData.team.push(member1);
+                    }
+                    
+                    // 处理团队成员2
+                    if (teamMember2Name.value) {
+                        const member2 = {
+                            name: teamMember2Name.value,
+                            position: teamMember2Position.value
+                        };
+                        
+                        if (teamMember2Image.files[0]) {
+                            member2.image = await uploadImage(teamMember2Image.files[0]);
+                        } else if (previewTeamMember2.src && previewTeamMember2.src !== '#') {
+                            member2.image = previewTeamMember2.src;
+                        }
+                        
+                        aboutData.team.push(member2);
+                    }
+                    
+                    // 处理团队成员3
+                    if (teamMember3Name.value) {
+                        const member3 = {
+                            name: teamMember3Name.value,
+                            position: teamMember3Position.value
+                        };
+                        
+                        if (teamMember3Image.files[0]) {
+                            member3.image = await uploadImage(teamMember3Image.files[0]);
+                        } else if (previewTeamMember3.src && previewTeamMember3.src !== '#') {
+                            member3.image = previewTeamMember3.src;
+                        }
+                        
+                        aboutData.team.push(member3);
+                    }
+                    
+                    // 保存到服务器
+                    await saveAboutData(aboutData);
+                    
+                    // 关闭模态框
+                    postModal.style.display = 'none';
+                    
+                    // 重新渲染页面
+                    await renderAboutData();
+                    
+                    alert('公司简介更新成功！');
+                } catch (error) {
+                    console.error('保存公司简介失败:', error);
+                    alert('保存公司简介时出错: ' + error.message);
+                } finally {
+                    submitPost.textContent = originalText;
+                    submitPost.disabled = false;
+                }
+            });
+        });
+        // 鼠标点击特效
+document.addEventListener('click', function(e) {
+    // 创建特效元素
+    const effect = document.createElement('div');
+    effect.className = 'click-effect';
+    
+    // 设置位置
+    effect.style.left = e.clientX + 'px';
+    effect.style.top = e.clientY + 'px';
+    
+    // 添加到页面
+    document.body.appendChild(effect);
+    
+    // 动画结束后移除元素
+    setTimeout(() => {
+        effect.remove();
+    }, 1000);
+});
+    </script>
+</body>
+</html>

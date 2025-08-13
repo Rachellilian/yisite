@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理员登录</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .login-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2 class="text-center mb-4">管理员登录</h2>
+        <form id="loginForm">
+            <div class="mb-3">
+                <label for="email" class="form-label">邮箱</label>
+                <input type="email" class="form-control" id="email" required>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">密码</label>
+                <input type="password" class="form-control" id="password" required>
+            </div>
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary">登录</button>
+            </div>
+            <div id="errorMessage" class="text-danger mt-3" style="display: none;"></div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取当前URL参数
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            // 如果没有redirect参数，尝试设置
+            if (!urlParams.has('redirect')) {
+                // 获取来源页面(加号所在的页面)
+                const referrer = document.referrer;
+                
+                // 检查来源页面是否有效(不是登录页本身且来自同一网站)
+                if (referrer && 
+                    referrer.includes(window.location.hostname) && 
+                    !referrer.includes('admin_login.html')) {
+                    // 添加redirect参数并更新URL
+                    urlParams.set('redirect', referrer);
+                    window.history.replaceState({}, '', `${window.location.pathname}?${urlParams}`);
+                } else {
+                    // 默认跳转到产品页面
+                    urlParams.set('redirect', 'products.html');
+                    window.history.replaceState({}, '', `${window.location.pathname}?${urlParams}`);
+                }
+            }
+
+            // 登录表单提交处理
+            document.getElementById('loginForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                const errorMessage = document.getElementById('errorMessage');
+                
+                try {
+                    const response = await fetch('auth.php?action=login', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ email, password })
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        // 获取redirect参数并跳转
+                        const urlParams = new URLSearchParams(window.location.search);
+                        let redirectUrl = urlParams.get('redirect') || 'products.html';
+                        
+                        // 确保跳转URL是有效的
+                        if (!redirectUrl.startsWith('http')) {
+                            // 如果是相对路径，确保以/开头
+                            if (!redirectUrl.startsWith('/')) {
+                                redirectUrl = '/' + redirectUrl;
+                            }
+                            redirectUrl = window.location.origin + redirectUrl;
+                        }
+                        
+                        window.location.href = redirectUrl;
+                    } else {
+                        errorMessage.textContent = result.message || '登录失败';
+                        errorMessage.style.display = 'block';
+                    }
+                } catch (error) {
+                    errorMessage.textContent = '网络错误，请重试';
+                    errorMessage.style.display = 'block';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

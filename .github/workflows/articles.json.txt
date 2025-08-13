@@ -1,0 +1,15 @@
+[
+    {
+        "id": "123456",
+        "title": "文章标题",
+        "date": "2023-06-15",
+        "image": "images/news1.jpg",
+        "excerpt": "文章摘要内容...",
+        "content": "<p>文章详细内容HTML...</p>",
+        "additionalImages": [
+            "images/news1-1.jpg",
+            "images/news1-2.jpg"
+        ]
+    },
+    // 更多文章...
+]

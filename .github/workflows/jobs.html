@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人才招聘 - 企业名称</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", sans-serif; }
+        body { background-color: #f5f5f5; color: #333; }
+        
+        /* 修改header和logo样式与首页一致 */
+        .header {
+            background-color: #fff;
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo-container {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        .logo {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* 导航菜单样式 - 修改为无四周空白 */
+        .nav-container {
+            width: 100%;
+            padding: 0;
+            background-color: #1e88e5;
+        }
+        .nav { 
+            display: flex;
+            justify-content: center;
+            background-color: #1e88e5;
+            padding: 0;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            font-size: 16px;
+            white-space: nowrap;
+            transition: background 0.3s;
+            position: relative;
+        }
+        .nav a:hover {
+            background-color: #1565c0;
+        }
+        .nav a {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: rgba(255,255,255,0.7);
+            transition: width 0.3s ease;
+        }
+
+        .nav a:hover::before {
+            width: 100%;
+        }
+
+        .nav a.active::before {
+            width: 100%;
+            background-color: white;
+        }
+
+        /* 移除原有的::after样式 */
+        .nav a::after {
+            display: none !important;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        .section-title { text-align: center; margin: 40px 0 30px; font-size: 28px; color: #1e88e5; position: relative; padding-bottom: 15px; }
+        .section-title::after { content: ""; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 80px; height: 3px; background: #1e88e5; }
+        .footer { background-color: #2c3e50; color: white; padding: 50px 0 20px; margin-top: 60px; }
+        .job-list { margin: 40px 0; }
+        .job-item { 
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        .job-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        .job-title { 
+            font-size: 20px;
+            color: #1e88e5;
+            margin-bottom: 10px;
+        }
+        .job-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: #666;
+        }
+        .job-meta span {
+            display: flex;
+            align-items: center;
+        }
+        .job-meta i {
+            margin-right: 5px;
+        }
+        .job-desc {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .benefits-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .benefit-tag {
+            background: #e3f2fd;
+            color: #1e88e5;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        .apply-form {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-top: 40px;
+        }
+        #success-message {
+            display: none;
+            padding: 20px;
+            background: #d4edda;
+            color: #155724;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        /* 鼠标点击特效样式 */
+.click-effect {
+    position: fixed;
+    width: 59.5px;
+    height: 50px;
+    pointer-events: none;
+    background-image: url('images/logo1.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    animation: clickAnimation 1s ease-out forwards;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.8;
+    z-index: 9999;
+}
+
+@keyframes clickAnimation {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0;
+    }
+}
+        /* 管理员相关样式 */
+        .quick-post-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #1e88e5;
+            color: white;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        .quick-post-btn:hover {
+            background-color: #1565c0;
+            transform: scale(1.1);
+        }
+        
+        .post-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+        }
+        .post-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .form-group textarea {
+            min-height: 100px;
+        }
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .delete-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1002;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .admin-actions {
+            display: flex;
+            gap: 5px;
+            margin-top: 10px;
+        }
+        .admin-btn {
+            padding: 5px 10px;
+            font-size: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .edit-btn {
+            background-color: #ffc107;
+            border: none;
+            color: #212529;
+        }
+        .delete-btn {
+            background-color: #dc3545;
+            border: none;
+            color: white;
+        }
+        
+        /* 管理员状态栏 */
+        #adminStatusBar {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: #f0f0f0;
+            padding: 5px 10px;
+            border-radius: 4px;
+            display: none;
+            z-index: 9999;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        #logoutBtn {
+            margin-left: 8px;
+            padding: 2px 6px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        #logoutBtn:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <!-- 修改header结构与首页一致 -->
+    <header class="header">
+        <div class="logo-container">
+            <a href="index.html"><img src="images/logo.png" alt="企业LOGO" class="logo"></a>
+        </div>
+    </header>
+    
+    <!-- 添加nav-container包裹nav，与首页一致 -->
+    <div class="nav-container">
+        <nav class="nav">
+            <a href="index.html">首页</a>
+            <a href="about.html">公司简介</a>
+            <a href="index.html#products-section">产品中心</a>
+            <a href="application.html">行业应用</a>
+            <a href="news.html">文章中心</a>
+            <a href="jobs.html">人才招聘</a>
+            <a href="contact.html">联系我们</a>
+        </nav>
+    </div>
+    
+    <div class="container" style="padding: 40px 0;">
+        <h2 class="section-title">加入我们</h2>
+        
+        <div class="job-list" id="jobListContainer">
+            <!-- 职位列表将通过JS动态加载 -->
+        </div>
+        
+        <!-- 申请表单 -->
+        <div id="apply-form" class="apply-form">
+            <h3 class="section-title" style="margin-top: 0;">职位申请</h3>
+            <form action="https://formsubmit.co/947690705@qq.com" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="_subject" value="新职位申请">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false">
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="name" class="form-label">姓名</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="phone" class="form-label">联系电话</label>
+                        <input type="tel" class="form-control" id="phone" name="phone" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">电子邮箱</label>
+                    <input type="email" class="form-control" id="email" name="email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="position" class="form-label">申请职位</label>
+                    <select class="form-select" id="position" name="position" required>
+                        <option value="">请选择职位</option>
+                        <!-- 职位选项将通过JS动态加载 -->
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="resume" class="form-label">上传简历</label>
+                    <input class="form-control" type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required>
+                    <div class="form-text">支持PDF、Word格式，大小不超过5MB</div>
+                </div>
+                <div class="mb-3">
+                    <label for="message" class="form-label">附加信息</label>
+                    <textarea class="form-control" id="message" name="message" rows="4"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">提交申请</button>
+            </form>
+            
+            <div id="success-message">
+                申请已提交成功！我们会尽快联系您。
+            </div>
+        </div>
+    </div>
+    
+    <!-- 快捷发布按钮 -->
+    <div class="quick-post-btn" id="quickPostBtn">
+        <i class="bi bi-plus-lg"></i>
+    </div>
+    
+    <!-- 发布职位模态框 -->
+    <div class="post-modal" id="postModal">
+        <div class="post-form">
+            <h3 class="text-center mb-4" id="postModalTitle">发布新职位</h3>
+            <input type="hidden" id="editJobId">
+            <div class="form-group">
+                <label for="jobTitle">职位名称</label>
+                <input type="text" id="jobTitle" class="form-control" placeholder="请输入职位名称">
+            </div>
+            <div class="form-group">
+                <label for="jobLocation">工作地点</label>
+                <input type="text" id="jobLocation" class="form-control" placeholder="例如: 北京/上海/远程">
+            </div>
+            <div class="form-group">
+                <label for="jobExperience">工作经验</label>
+                <input type="text" id="jobExperience" class="form-control" placeholder="例如: 3年以上">
+            </div>
+            <div class="form-group">
+                <label for="jobSalary">薪资范围</label>
+                <input type="text" id="jobSalary" class="form-control" placeholder="例如: 15k-30k">
+            </div>
+            <div class="form-group">
+                <label for="jobEducation">学历要求</label>
+                <input type="text" id="jobEducation" class="form-control" placeholder="例如: 本科及以上">
+            </div>
+            <div class="form-group">
+                <label for="jobDescription">职位描述</label>
+                <textarea id="jobDescription" class="form-control" placeholder="请输入职位描述"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="jobRequirements">职位要求 (每行一条)</label>
+                <textarea id="jobRequirements" class="form-control" placeholder="请输入职位要求，每行一条"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="jobBenefits">福利待遇 (用逗号分隔)</label>
+                <input type="text" id="jobBenefits" class="form-control" placeholder="例如: 五险一金,年终奖金,带薪年假">
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-secondary" id="cancelPost">取消</button>
+                <button class="btn btn-primary" id="submitPost">发布</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 确认删除模态框 -->
+    <div class="delete-modal" id="deleteModal">
+        <div class="post-form" style="max-width: 400px;">
+            <h3 class="text-center mb-4">确认删除</h3>
+            <p class="text-center">确定要删除这个职位吗？此操作无法撤销。</p>
+            <input type="hidden" id="deleteJobId">
+            <div class="form-actions mt-4">
+                <button class="btn btn-secondary" id="cancelDelete">取消</button>
+                <button class="btn btn-danger" id="confirmDelete">确认删除</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 管理员状态栏 -->
+    <div id="adminStatusBar">
+        管理员: <span id="adminEmail"></span>
+        <button id="logoutBtn">退出</button>
+    </div>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h3>关于我们</h3>
+                    <p>我们公司成立于2016年，是一家专业单绞，双绞，管绞，预扭，等电线电缆制造专用设备商，我们秉持着以客户为本，客户至上，合作共赢的原则竭诚为您服务。</p>
+                </div>
+                <div class="col-md-4">
+                    <h3>快速链接</h3>
+                    <a href="index.html">首页</a>
+                    <a href="about.html">公司简介</a>
+                    <a href="products.html" class="active">产品中心</a>
+                    <a href="application.html">行业应用</a>
+                </div>
+                <div class="col-md-4">
+                    <h3>联系方式</h3>
+                    <p>电话：13632680468</p>
+                    <p>邮箱：947690705@qq.com</p>
+                    <p>地址：广东省东莞市虎门镇北栅华深科技园</p>
+                </div>
+            </div>
+            <div class="copyright" style="margin-top: 30px; text-align: center;">
+                <p>© 2025 易丝特精密设备（东莞）有限公司 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取DOM元素
+            const quickPostBtn = document.getElementById('quickPostBtn');
+            const postModal = document.getElementById('postModal');
+            const deleteModal = document.getElementById('deleteModal');
+            const cancelPost = document.getElementById('cancelPost');
+            const submitPost = document.getElementById('submitPost');
+            const cancelDelete = document.getElementById('cancelDelete');
+            const confirmDelete = document.getElementById('confirmDelete');
+            const jobListContainer = document.getElementById('jobListContainer');
+            const positionSelect = document.getElementById('position');
+            const adminStatusBar = document.getElementById('adminStatusBar');
+            const adminEmail = document.getElementById('adminEmail');
+            const logoutBtn = document.getElementById('logoutBtn');
+            
+            // 职位数据
+            let jobs = [];
+            let isAdmin = false;
+            let isEditMode = false;
+            
+            // 检查管理员状态
+            async function checkAdminStatus() {
+                try {
+                    const response = await fetch('auth.php?action=check');
+                    if (!response.ok) {
+                        return false;
+                    }
+                    const result = await response.json();
+                    isAdmin = result.success;
+                    
+                    // 更新管理员状态栏
+                    if (isAdmin) {
+                        adminEmail.textContent = result.email || '管理员';
+                        adminStatusBar.style.display = 'block';
+                        quickPostBtn.style.display = 'flex';
+                    } else {
+                        adminStatusBar.style.display = 'none';
+                        quickPostBtn.style.display = 'none';
+                    }
+                    
+                    return isAdmin;
+                } catch (error) {
+                    console.error('验证管理员状态失败:', error);
+                    isAdmin = false;
+                    adminStatusBar.style.display = 'none';
+                    quickPostBtn.style.display = 'none';
+                    return false;
+                }
+            }
+            
+            // 登出功能
+            async function adminLogout() {
+                try {
+                    await fetch('auth.php?action=logout');
+                    isAdmin = false;
+                    adminStatusBar.style.display = 'none';
+                    quickPostBtn.style.display = 'none';
+                    renderJobs();
+                } catch (error) {
+                    console.error('登出失败:', error);
+                }
+            }
+            
+            // 从服务器获取职位数据
+            async function fetchJobs() {
+                try {
+                    const response = await fetch('get_jobs.php');
+                    if (!response.ok) {
+                        throw new Error('获取职位数据失败');
+                    }
+                    return await response.json();
+                } catch (error) {
+                    console.error('获取职位数据失败:', error);
+                    return [];
+                }
+            }
+            
+            // 保存职位到服务器
+            async function saveJobsToServer(jobsData) {
+                try {
+                    const response = await fetch('save_jobs.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(jobsData)
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (!response.ok || !result.success) {
+                        throw new Error(result.message || '保存职位失败');
+                    }
+                    
+                    return result;
+                } catch (error) {
+                    console.error('保存职位失败:', error);
+                    throw error;
+                }
+            }
+            
+            // 渲染职位列表
+            async function renderJobs() {
+                jobListContainer.innerHTML = '';
+                positionSelect.innerHTML = '<option value="">请选择职位</option>';
+                
+                if (jobs.length === 0) {
+                    jobListContainer.innerHTML = '<p class="text-center py-5">暂无职位信息</p>';
+                    return;
+                }
+                
+                jobs.forEach(job => {
+                    const jobItem = document.createElement('div');
+                    jobItem.className = 'job-item';
+                    jobItem.setAttribute('data-id', job.id);
+                    
+                    // 处理福利标签
+                    let benefitsHTML = '';
+                    if (job.benefits && job.benefits.length > 0) {
+                        benefitsHTML = job.benefits.map(benefit => 
+                            `<span class="benefit-tag">${benefit}</span>`
+                        ).join('');
+                    }
+                    
+                    // 处理职位要求
+                    let requirementsHTML = '';
+                    if (job.requirements && job.requirements.length > 0) {
+                        requirementsHTML = `<ul>${job.requirements.map(req => `<li>${req}</li>`).join('')}</ul>`;
+                    }
+                    
+                    // 管理员操作按钮
+                    let adminActions = '';
+                    if (isAdmin) {
+                        adminActions = `
+                            <div class="admin-actions">
+                                <button class="admin-btn edit-btn" data-id="${job.id}">编辑</button>
+                                <button class="admin-btn delete-btn" data-id="${job.id}">删除</button>
+                            </div>
+                        `;
+                    }
+                    
+                    jobItem.innerHTML = `
+                        <h3 class="job-title">${job.title}</h3>
+                        <div class="job-meta">
+                            <span><i class="bi bi-geo-alt"></i> 工作地点：${job.location}</span>
+                            <span><i class="bi bi-briefcase"></i> 工作经验：${job.experience}</span>
+                            <span><i class="bi bi-cash"></i> 薪资范围：${job.salary}</span>
+                            <span><i class="bi bi-book"></i> 学历要求：${job.education}</span>
+                        </div>
+                        <div class="job-desc">
+                            <p>${job.description || '工作职责范围'}</p>
+                            <h5>职位要求：</h5>
+                            ${requirementsHTML || '<p>暂无具体要求</p>'}
+                        </div>
+                        <div class="benefits-container">
+                            ${benefitsHTML || '<span class="benefit-tag">五险一金</span>'}
+                        </div>
+                        <a href="#apply-form" class="btn btn-primary">立即申请</a>
+                        ${adminActions}
+                    `;
+                    
+                    jobListContainer.appendChild(jobItem);
+                    
+                    // 添加职位选项
+                    const option = document.createElement('option');
+                    option.value = job.title;
+                    option.textContent = job.title;
+                    positionSelect.appendChild(option);
+                    
+                    // 添加编辑和删除按钮的事件监听
+                    if (isAdmin) {
+                        jobItem.querySelector('.edit-btn').addEventListener('click', function(e) {
+                            e.stopPropagation();
+                            editJob(this.getAttribute('data-id'));
+                        });
+                        
+                        jobItem.querySelector('.delete-btn').addEventListener('click', function(e) {
+                            e.stopPropagation();
+                            showDeleteModal(this.getAttribute('data-id'));
+                        });
+                    }
+                });
+            }
+            
+            // 编辑职位
+            function editJob(id) {
+                const job = jobs.find(j => j.id === id);
+                if (!job) return;
+                
+                document.getElementById('postModalTitle').textContent = '编辑职位';
+                document.getElementById('editJobId').value = id;
+                document.getElementById('jobTitle').value = job.title;
+                document.getElementById('jobLocation').value = job.location;
+                document.getElementById('jobExperience').value = job.experience;
+                document.getElementById('jobSalary').value = job.salary;
+                document.getElementById('jobEducation').value = job.education;
+                document.getElementById('jobDescription').value = job.description;
+                document.getElementById('jobRequirements').value = job.requirements.join('\n');
+                document.getElementById('jobBenefits').value = job.benefits.join(', ');
+                
+                postModal.style.display = 'flex';
+            }
+            
+            // 显示删除确认模态框
+            function showDeleteModal(id) {
+                document.getElementById('deleteJobId').value = id;
+                deleteModal.style.display = 'flex';
+            }
+            
+            // 初始化页面
+            async function initPage() {
+                try {
+                    // 检查管理员状态
+                    await checkAdminStatus();
+                    
+                    // 获取职位数据
+                    jobs = await fetchJobs();
+                    renderJobs();
+                } catch (error) {
+                    console.error('初始化页面失败:', error);
+                }
+            }
+            
+            // 初始化
+            initPage();
+           // 快捷发布按钮点击事件
+quickPostBtn.addEventListener('click', async function() {
+    // 检查管理员状态
+    const isAdmin = await checkAdminStatus();
+    
+    if (!isAdmin) {
+        // 跳转到登录页，明确指定要返回jobs.html
+        window.location.href = 'admin_login.html?redirect=' + encodeURIComponent(window.location.pathname);
+        return;
+    }
+    
+    // 进入发布模式
+    document.getElementById('postModalTitle').textContent = '发布新职位';
+    document.getElementById('editJobId').value = '';
+    
+    // 清空表单
+    document.getElementById('jobTitle').value = '';
+    document.getElementById('jobLocation').value = '';
+    document.getElementById('jobExperience').value = '';
+    document.getElementById('jobSalary').value = '';
+    document.getElementById('jobEducation').value = '';
+    document.getElementById('jobDescription').value = '';
+    document.getElementById('jobRequirements').value = '';
+    document.getElementById('jobBenefits').value = '';
+    
+    postModal.style.display = 'flex';
+});
+            
+            // 登出按钮点击事件
+            logoutBtn.addEventListener('click', adminLogout);
+            
+            // 取消发布
+            cancelPost.addEventListener('click', function() {
+                postModal.style.display = 'none';
+            });
+            
+            // 提交发布/编辑
+            submitPost.addEventListener('click', async function() {
+                const title = document.getElementById('jobTitle').value;
+                const location = document.getElementById('jobLocation').value;
+                const experience = document.getElementById('jobExperience').value;
+                const salary = document.getElementById('jobSalary').value;
+                const education = document.getElementById('jobEducation').value;
+                const description = document.getElementById('jobDescription').value;
+                const requirements = document.getElementById('jobRequirements').value.split('\n').filter(r => r.trim() !== '');
+                const benefits = document.getElementById('jobBenefits').value.split(',').map(b => b.trim()).filter(b => b !== '');
+                const id = document.getElementById('editJobId').value;
+                
+                if (!title || !location || !experience || !salary || !education || !description || requirements.length === 0) {
+                    alert('请填写所有必填字段！');
+                    return;
+                }
+                
+                const originalText = submitPost.textContent;
+                submitPost.textContent = '处理中...';
+                submitPost.disabled = true;
+                
+                try {
+                    if (id) {
+                        // 编辑现有职位
+                        const index = jobs.findIndex(j => j.id === id);
+                        if (index !== -1) {
+                            jobs[index] = {
+                                ...jobs[index],
+                                title,
+                                location,
+                                experience,
+                                salary,
+                                education,
+                                description,
+                                requirements,
+                                benefits
+                            };
+                        }
+                    } else {
+                        // 添加新职位
+                        const newId = Date.now().toString();
+                        jobs.unshift({
+                            id: newId,
+                            title,
+                            location,
+                            experience,
+                            salary,
+                            education,
+                            description,
+                            requirements,
+                            benefits
+                        });
+                    }
+                    
+                    // 保存到服务器
+                    await saveJobsToServer(jobs);
+                    
+                    // 重置表单
+                    document.getElementById('jobTitle').value = '';
+                    document.getElementById('jobLocation').value = '';
+                    document.getElementById('jobExperience').value = '';
+                    document.getElementById('jobSalary').value = '';
+                    document.getElementById('jobEducation').value = '';
+                    document.getElementById('jobDescription').value = '';
+                    document.getElementById('jobRequirements').value = '';
+                    document.getElementById('jobBenefits').value = '';
+                    
+                    // 关闭模态框
+                    postModal.style.display = 'none';
+                    
+                    // 重新渲染职位列表
+                    renderJobs();
+                    
+                    alert(id ? '职位修改成功！' : '职位发布成功！');
+                } catch (error) {
+                    console.error('保存职位失败:', error);
+                    alert('保存职位时出错: ' + error.message);
+                } finally {
+                    submitPost.textContent = originalText;
+                    submitPost.disabled = false;
+                }
+            });
+            
+            // 取消删除
+            cancelDelete.addEventListener('click', function() {
+                deleteModal.style.display = 'none';
+            });
+            
+            // 确认删除
+            confirmDelete.addEventListener('click', async function() {
+                const id = document.getElementById('deleteJobId').value;
+                if (!id) return;
+                
+                const originalText = confirmDelete.textContent;
+                confirmDelete.textContent = '删除中...';
+                confirmDelete.disabled = true;
+                
+                try {
+                    // 从数组中删除职位
+                    const newJobs = jobs.filter(j => j.id !== id);
+                    
+                    // 保存到服务器
+                    const saveResult = await saveJobsToServer(newJobs);
+                    
+                    if (!saveResult.success) {
+                        throw new Error(saveResult.message || '删除失败');
+                    }
+                    
+                    // 只有保存成功后才更新本地数据
+                    jobs = newJobs;
+                    
+                    // 关闭模态框
+                    deleteModal.style.display = 'none';
+                    
+                    // 重新渲染职位列表
+                    renderJobs();
+                    
+                    alert('职位删除成功！');
+                } catch (error) {
+                    console.error('删除失败:', error);
+                    alert('删除职位时出错: ' + error.message);
+                    // 如果保存失败，重新获取最新数据
+                    jobs = await fetchJobs();
+                    renderJobs();
+                } finally {
+                    confirmDelete.textContent = originalText;
+                    confirmDelete.disabled = false;
+                }
+            });
+            
+            // 表单提交处理
+            document.querySelector('#apply-form form').addEventListener('submit', function(e) {
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const position = document.getElementById('position').value;
+                
+                if (!name || !email || !position) {
+                    alert('请填写所有必填字段');
+                    e.preventDefault();
+                    return;
+                }
+                
+                document.getElementById('success-message').style.display = 'block';
+                
+                setTimeout(() => {
+                    document.getElementById('success-message').style.display = 'none';
+                }, 5000);
+            });
+        });
+        // 鼠标点击特效
+document.addEventListener('click', function(e) {
+    // 创建特效元素
+    const effect = document.createElement('div');
+    effect.className = 'click-effect';
+    
+    // 设置位置
+    effect.style.left = e.clientX + 'px';
+    effect.style.top = e.clientY + 'px';
+    
+    // 添加到页面
+    document.body.appendChild(effect);
+    
+    // 动画结束后移除元素
+    setTimeout(() => {
+        effect.remove();
+    }, 1000);
+});
+    </script>
+</body>
+</html>

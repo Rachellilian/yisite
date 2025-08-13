@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品详情 - 企业名称</title>
+    <div id="adminUploadBtn" style="display: none; margin-bottom: 20px;">
+    <button class="btn btn-primary" onclick="document.getElementById('mediaUploadInput').click()">
+        <i class="bi bi-plus"></i> 上传媒体文件
+    </button>
+</div>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", sans-serif; }
+        body { background-color: #f5f5f5; color: #333; }
+        .header { 
+            background-color: #fff;
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo-container {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        .logo {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .nav { display: flex; justify-content: center; background-color: #1e88e5; padding: 0; flex-wrap: wrap; }
+        .nav a { color: white; text-decoration: none; padding: 15px 20px; font-size: 16px; white-space: nowrap; transition: background 0.3s; position: relative; }
+        .nav a:hover { background-color: #1565c0; }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 15px; }
+        .product-header { margin-bottom: 30px; }
+        .product-title { font-size: 28px; margin-bottom: 15px; }
+        .product-meta { color: #666; margin-bottom: 20px; }
+        .product-media { 
+            width: 100%;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .product-media img, .product-media video {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+        }
+        .product-content { 
+            line-height: 1.8; 
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+        .additional-media {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .media-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .media-item {
+            border-radius: 8px;
+            overflow: hidden;
+            height: 200px;
+        }
+        .media-item img, .media-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .back-btn { 
+            margin-top: 30px; 
+            display: inline-block;
+        }
+        .alert { margin: 20px 0; }
+        /* 鼠标点击特效样式 */
+.click-effect {
+    position: fixed;
+    width: 59.5px;
+    height: 50px;
+    pointer-events: none;
+    background-image: url('images/logo1.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    animation: clickAnimation 1s ease-out forwards;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.8;
+    z-index: 9999;
+}
+
+@keyframes clickAnimation {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0;
+    }
+}
+         /* 新增样式 */
+    .media-upload-section {
+        margin-top: 30px;
+        padding: 20px;
+        background: #f8f9fa;
+        border-radius: 8px;
+    }
+    .upload-area {
+        border: 2px dashed #ccc;
+        padding: 20px;
+        text-align: center;
+        margin-bottom: 15px;
+        cursor: pointer;
+    }
+    .upload-area:hover {
+        border-color: #1e88e5;
+    }
+    .media-preview-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 15px;
+    }
+    .media-preview-item {
+        position: relative;
+        width: 150px;
+        height: 150px;
+    }
+    .media-preview-item img, 
+    .media-preview-item video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 4px;
+    }
+    .remove-media-btn {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        background: rgba(0,0,0,0.7);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        cursor: pointer;
+    }
+        /* 管理员按钮样式 */
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .edit-btn {
+            background-color: #ffc107;
+            border: none;
+            color: #212529;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .delete-btn {
+            background-color: #dc3545;
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        /* 管理员状态栏 */
+        #adminStatusBar {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: #f0f0f0;
+            padding: 5px 10px;
+            border-radius: 4px;
+            display: none;
+            z-index: 9999;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        #logoutBtn {
+            margin-left: 8px;
+            padding: 2px 6px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        #logoutBtn:hover {
+            background: #c82333;
+        }
+        
+        /* 编辑模态框样式 */
+        .post-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+        }
+        .post-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .form-group textarea {
+            min-height: 150px;
+        }
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        /* 图片/视频预览 */
+        .media-preview {
+            border: 1px dashed #ddd;
+            padding: 10px;
+            border-radius: 4px;
+            text-align: center;
+            background-color: #f9f9f9;
+            display: none;
+            margin-top: 10px;
+        }
+        .media-preview img, .media-preview video {
+            max-width: 100%;
+            max-height: 300px;
+        }
+        
+        /* 确认删除模态框 */
+        .delete-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1002;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <a href="index.html"><img src="images/logo.png" alt="企业LOGO" class="logo"></a>
+        </div>
+    </header>
+    
+    <nav class="nav">
+        <a href="index.html">首页</a>
+        <a href="about.html">公司简介</a>
+        <a href="index.html#products-section">产品中心</a>
+        <a href="application.html">行业应用</a>
+        <a href="news.html">文章中心</a>
+        <a href="jobs.html">人才招聘</a>
+        <a href="contact.html">联系我们</a>
+    </nav>
+    
+    <div class="container">
+        <div id="productContainer">
+            <!-- 产品内容将通过JavaScript动态加载 -->
+        </div>
+        <a href="index.html#products-section" class="btn btn-primary back-btn">返回产品列表</a>
+        
+        <!-- 管理员操作按钮 -->
+        <div id="adminActions" class="admin-actions" style="display: none;">
+            <button class="edit-btn" id="editProductBtn">编辑产品</button>
+            <button class="delete-btn" id="deleteProductBtn">删除产品</button>
+        </div>
+    </div>
+    <div id="adminMediaUpload" style="display: none;" class="media-upload-section">
+    <h4>上传媒体文件</h4>
+    <div class="upload-area" id="mediaUploadArea">
+        <p>拖放文件到这里或点击上传</p>
+        <p>支持图片(JPG, PNG, GIF)和视频(MP4, WebM, Ogg)</p>
+        <input type="file" id="mediaUploadInput" multiple accept="image/*,video/*" style="display: none;">
+    </div>
+    <div class="media-preview-container" id="mediaPreviewContainer"></div>
+    <button id="saveMediaBtn" class="btn btn-primary mt-3">保存媒体</button>
+</div>
+
+    
+    <!-- 管理员状态栏 -->
+    <div id="adminStatusBar">
+        管理员: <span id="adminEmail"></span>
+        <button id="logoutBtn">退出</button>
+    </div>
+    
+    <!-- 编辑产品模态框 -->
+    <div class="post-modal" id="postModal">
+        <div class="post-form">
+            <h3 class="text-center mb-4" id="postModalTitle">编辑产品</h3>
+            <input type="hidden" id="editProductId">
+            <div class="form-group">
+                <label for="productTitle">产品名称</label>
+                <input type="text" id="productTitle" class="form-control" placeholder="请输入产品名称">
+            </div>
+            <div class="form-group">
+                <label for="productDescription">产品描述</label>
+                <textarea id="productDescription" class="form-control" placeholder="请输入产品描述"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="productSpecs">产品规格 (每行一条)</label>
+                <textarea id="productSpecs" class="form-control" placeholder="请输入产品规格，每行一条"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="productFeatures">产品特点 (每行一条)</label>
+                <textarea id="productFeatures" class="form-control" placeholder="请输入产品特点，每行一条"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="productMainMedia">主图/主视频</label>
+                <input type="file" id="productMainMedia" class="form-control" accept="image/*,video/*">
+                <div class="media-preview" id="mainMediaPreview">
+                    <img id="mainImagePreview" src="#" alt="主图预览" style="display: none;">
+                    <video id="mainVideoPreview" src="#" controls style="display: none;"></video>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="productAdditionalMedia">附加图片/视频 (可多选)</label>
+                <input type="file" id="productAdditionalMedia" class="form-control" accept="image/*,video/*" multiple>
+                <div class="media-preview" id="additionalMediaPreview" style="display: none;">
+                    <div class="media-gallery" id="additionalMediaGallery"></div>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-secondary" id="cancelPost">取消</button>
+                <button class="btn btn-primary" id="submitPost">保存</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 确认删除模态框 -->
+    <div class="delete-modal" id="deleteModal">
+        <div class="post-form" style="max-width: 400px;">
+            <h3 class="text-center mb-4">确认删除</h3>
+            <p class="text-center">确定要删除这个产品吗？此操作无法撤销。</p>
+            <input type="hidden" id="deleteProductId">
+            <div class="form-actions mt-4">
+                <button class="btn btn-secondary" id="cancelDelete">取消</button>
+                <button class="btn btn-danger" id="confirmDelete">确认删除</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取DOM元素
+            const productContainer = document.getElementById('productContainer');
+            const adminActions = document.getElementById('adminActions');
+            const adminStatusBar = document.getElementById('adminStatusBar');
+            const adminEmail = document.getElementById('adminEmail');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const editProductBtn = document.getElementById('editProductBtn');
+            const deleteProductBtn = document.getElementById('deleteProductBtn');
+            const postModal = document.getElementById('postModal');
+            const deleteModal = document.getElementById('deleteModal');
+            const cancelPost = document.getElementById('cancelPost');
+            const submitPost = document.getElementById('submitPost');
+            const cancelDelete = document.getElementById('cancelDelete');
+            const confirmDelete = document.getElementById('confirmDelete');
+            
+            // 从URL获取产品ID
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            
+            // 产品数据
+            let product = null;
+            let isAdmin = false;
+            
+            async function toggleAdminUpload() {
+    const isAdmin = await checkAdminStatus();
+    const uploadSection = document.getElementById('adminMediaUpload');
+    const uploadBtn = document.getElementById('adminUploadBtn');
+    
+    if (isAdmin) {
+        uploadSection.style.display = 'block';
+        uploadBtn.style.display = 'block';
+    } else {
+        uploadSection.style.display = 'none';
+        uploadBtn.style.display = 'none';
+    }
+}
+            // 检查管理员状态
+            async function checkAdminStatus() {
+                try {
+                    const response = await fetch('auth.php?action=check');
+                    if (!response.ok) {
+                        return false;
+                    }
+                    const result = await response.json();
+                    isAdmin = result.success;
+                    
+                    // 更新管理员状态栏
+                    if (isAdmin) {
+                        adminEmail.textContent = result.email || '管理员';
+                        adminStatusBar.style.display = 'block';
+                        adminActions.style.display = 'flex';
+                    } else {
+                        adminStatusBar.style.display = 'none';
+                        adminActions.style.display = 'none';
+                    }
+                    
+                    return isAdmin;
+                } catch (error) {
+                    console.error('验证管理员状态失败:', error);
+                    isAdmin = false;
+                    adminStatusBar.style.display = 'none';
+                    adminActions.style.display = 'none';
+                    return false;
+                }
+            }
+            
+            // 登出功能
+            async function adminLogout() {
+                try {
+                    await fetch('auth.php?action=logout');
+                    isAdmin = false;
+                    adminStatusBar.style.display = 'none';
+                    adminActions.style.display = 'none';
+                } catch (error) {
+                    console.error('登出失败:', error);
+                }
+            }
+            
+            // 获取产品详情
+            async function fetchProductDetails(id) {
+            try {
+                const response = await fetch(`get_products.php?id=${id}`);
+                if (!response.ok) {
+                    throw new Error('获取产品失败');
+                }
+                const product = await response.json();
+                
+                // 确保产品有必要的字段
+                if (!product.additionalMedia) {
+                    product.additionalMedia = [];
+                }
+                if (!product.specs) {
+                    product.specs = [];
+                }
+                if (!product.features) {
+                    product.features = [];
+                }
+                
+                return product;
+            } catch (error) {
+                console.error('获取产品详情失败:', error);
+                return {
+                    id: id,
+                    title: '产品详情',
+                    description: '暂无描述',
+                    specs: [],
+                    features: [],
+                    additionalMedia: [],
+                    mainMedia: ''
+                };
+            }
+        }
+
+            // 显示/隐藏管理员上传区域
+async function toggleAdminUpload() {
+    const isAdmin = await checkAdminStatus();
+    const uploadSection = document.getElementById('adminMediaUpload');
+    if (isAdmin) {
+        uploadSection.style.display = 'block';
+    } else {
+        uploadSection.style.display = 'none';
+    }
+}
+
+// 初始化上传功能
+function initMediaUpload() {
+    const uploadArea = document.getElementById('mediaUploadArea');
+    const uploadInput = document.getElementById('mediaUploadInput');
+    const previewContainer = document.getElementById('mediaPreviewContainer');
+    const saveBtn = document.getElementById('saveMediaBtn');
+    
+    let uploadedMedia = [];
+    
+    // 点击上传区域触发文件选择
+    uploadArea.addEventListener('click', () => {
+        uploadInput.click();
+    });
+    
+    // 拖放功能
+    uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.style.borderColor = '#1e88e5';
+        uploadArea.style.backgroundColor = '#e3f2fd';
+    });
+    
+    uploadArea.addEventListener('dragleave', () => {
+        uploadArea.style.borderColor = '#ccc';
+        uploadArea.style.backgroundColor = 'transparent';
+    });
+    
+    uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.style.borderColor = '#ccc';
+        uploadArea.style.backgroundColor = 'transparent';
+        
+        if (e.dataTransfer.files.length > 0) {
+            handleFiles(e.dataTransfer.files);
+        }
+    });
+    
+    // 文件选择变化
+    uploadInput.addEventListener('change', () => {
+        if (uploadInput.files.length > 0) {
+            handleFiles(uploadInput.files);
+        }
+    });
+    
+    // 处理选择的文件
+    function handleFiles(files) {
+        Array.from(files).forEach(file => {
+            if (!file.type.match('image.*') && !file.type.match('video.*')) {
+                alert(`文件 ${file.name} 不是支持的媒体类型`);
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const mediaItem = {
+                    file: file,
+                    preview: e.target.result,
+                    type: file.type.match('image.*') ? 'image' : 'video'
+                };
+                
+                uploadedMedia.push(mediaItem);
+                renderPreview(mediaItem);
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+    
+    // 渲染预览
+    function renderPreview(mediaItem) {
+        const previewItem = document.createElement('div');
+        previewItem.className = 'media-preview-item';
+        
+        if (mediaItem.type === 'image') {
+            previewItem.innerHTML = `
+                <img src="${mediaItem.preview}" alt="预览">
+                <button class="remove-media-btn" data-id="${mediaItem.preview}">&times;</button>
+            `;
+        } else {
+            previewItem.innerHTML = `
+                <video src="${mediaItem.preview}" controls></video>
+                <button class="remove-media-btn" data-id="${mediaItem.preview}">&times;</button>
+            `;
+        }
+        
+        previewContainer.appendChild(previewItem);
+        
+        // 添加删除按钮事件
+        previewItem.querySelector('.remove-media-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = e.target.getAttribute('data-id');
+            uploadedMedia = uploadedMedia.filter(m => m.preview !== id);
+            previewItem.remove();
+        });
+    }
+    
+  // 修改保存媒体的代码
+        saveBtn.addEventListener('click', async () => {
+            if (uploadedMedia.length === 0) {
+                alert('请先上传媒体文件');
+                return;
+            }
+            
+            const saveBtn = document.getElementById('saveMediaBtn');
+            const btnOriginalText = saveBtn.textContent; // 定义原始文本变量
+            
+            try {
+                saveBtn.textContent = '上传中...';
+                saveBtn.disabled = true;
+                
+                // 上传所有媒体文件
+                const mediaUrls = [];
+                for (const media of uploadedMedia) {
+                    const formData = new FormData();
+                    formData.append('media', media.file);
+                    
+                    const response = await fetch('upload_media.php', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error('上传失败');
+                    }
+                    
+                    const result = await response.json();
+                    mediaUrls.push(result.mediaUrl);
+                }
+                
+                // 确保additionalMedia数组存在
+                if (!product.additionalMedia) {
+                    product.additionalMedia = [];
+                }
+                
+                // 更新产品数据
+                product.additionalMedia = [...product.additionalMedia, ...mediaUrls];
+                
+                // 保存产品
+                await saveProduct(product);
+                
+                // 重新渲染产品详情
+                await renderProductDetails();
+                
+                // 重置上传区域
+                uploadedMedia = [];
+                previewContainer.innerHTML = '';
+                uploadInput.value = '';
+                
+                alert('媒体上传成功！');
+            } catch (error) {
+                console.error('上传失败:', error);
+                alert('上传失败: ' + error.message);
+            } finally {
+                saveBtn.textContent = btnOriginalText; // 使用定义的变量
+                saveBtn.disabled = false;
+            }
+        });
+}
+
+            // 上传媒体文件
+            async function uploadMedia(file) {
+                const formData = new FormData();
+                formData.append('media', file);
+                
+                try {
+                    const response = await fetch('upload_media.php', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error('上传失败');
+                    }
+                    
+                    const result = await response.json();
+                    return result.mediaUrl;
+                } catch (error) {
+                    console.error('媒体上传失败:', error);
+                    throw error;
+                }
+            }
+            
+            // 保存产品
+            async function saveProduct(productData) {
+                try {
+                    const response = await fetch('save_products.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(productData)
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (!response.ok || !result.success) {
+                        throw new Error(result.message || '保存产品失败');
+                    }
+                    
+                    return result;
+                } catch (error) {
+                    console.error('保存产品失败:', error);
+                    throw error;
+                }
+            }
+            
+            // 删除产品
+            async function deleteProduct(id) {
+                try {
+                    const response = await fetch(`delete_product.php?id=${id}`, {
+                        method: 'DELETE'
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (!response.ok || !result.success) {
+                        throw new Error(result.message || '删除产品失败');
+                    }
+                    
+                    return result;
+                } catch (error) {
+                    console.error('删除产品失败:', error);
+                    throw error;
+                }
+            }
+            
+            // 渲染产品详情
+            async function renderProductDetails() {
+                if (!productId) {
+                    productContainer.innerHTML = `
+                        <div class="alert alert-danger">未指定产品ID</div>
+                    `;
+                    return;
+                }
+                
+                product = await fetchProductDetails(productId);
+                
+                if (!product) {
+                    productContainer.innerHTML = `
+                        <div class="alert alert-danger">未找到指定产品</div>
+                    `;
+                    return;
+                }
+                
+                // 格式化日期
+                const formattedDate = new Date(product.date).toLocaleDateString('zh-CN', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit'
+                }).replace(/\//g, '-');
+                
+                // 渲染规格列表
+                let specsHTML = '';
+                if (product.specs && product.specs.length > 0) {
+                    specsHTML = `<ul>${product.specs.map(spec => `<li>${spec}</li>`).join('')}</ul>`;
+                }
+                
+                // 渲染特点列表
+                let featuresHTML = '';
+                if (product.features && product.features.length > 0) {
+                    featuresHTML = `<ul>${product.features.map(feature => `<li>${feature}</li>`).join('')}</ul>`;
+                }
+                
+                // 渲染主媒体
+                let mainMediaHTML = '';
+                if (product.mainMedia) {
+                    if (product.mainMedia.endsWith('.mp4') || product.mainMedia.endsWith('.webm') || product.mainMedia.endsWith('.ogg')) {
+                        mainMediaHTML = `<video src="${product.mainMedia}" controls></video>`;
+                    } else {
+                        mainMediaHTML = `<img src="${product.mainMedia}" alt="${product.title}">`;
+                    }
+                }
+                
+                // 渲染附加媒体
+                let additionalMediaHTML = '';
+                if (product.additionalMedia && product.additionalMedia.length > 0) {
+                    additionalMediaHTML = `
+                        <div class="additional-media">
+                            <h4>更多图片/视频</h4>
+                            <div class="media-gallery">
+                                ${product.additionalMedia.map(media => {
+                                    if (media.endsWith('.mp4') || media.endsWith('.webm') || media.endsWith('.ogg')) {
+                                        return `<div class="media-item"><video src="${media}" controls></video></div>`;
+                                    } else {
+                                        return `<div class="media-item"><img src="${media}" alt="附加图片"></div>`;
+                                    }
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                // 渲染产品内容
+                productContainer.innerHTML = `
+                    <div class="product-header">
+                        <h1 class="product-title">${product.title}</h1>
+                        <div class="product-meta">更新时间: ${formattedDate}</div>
+                    </div>
+                    ${mainMediaHTML ? `<div class="product-media">${mainMediaHTML}</div>` : ''}
+                    <div class="product-content">
+                        <h3>产品描述</h3>
+                        <p>${product.description || '暂无详细描述'}</p>
+                        
+                        <h3>产品规格</h3>
+                        ${specsHTML || '<p>暂无规格信息</p>'}
+                        
+                        <h3>产品特点</h3>
+                        ${featuresHTML || '<p>暂无特点信息</p>'}
+                    </div>
+                    ${additionalMediaHTML}
+                `;
+            }
+            
+            // 编辑产品
+            async function editProduct() {
+                if (!product) return;
+                
+                document.getElementById('postModalTitle').textContent = '编辑产品';
+                document.getElementById('editProductId').value = product.id;
+                document.getElementById('productTitle').value = product.title;
+                document.getElementById('productDescription').value = product.description || '';
+                document.getElementById('productSpecs').value = product.specs ? product.specs.join('\n') : '';
+                document.getElementById('productFeatures').value = product.features ? product.features.join('\n') : '';
+                
+                // 重置媒体上传
+                document.getElementById('productMainMedia').value = '';
+                document.getElementById('productAdditionalMedia').value = '';
+                document.getElementById('mainMediaPreview').style.display = 'none';
+                document.getElementById('additionalMediaPreview').style.display = 'none';
+                
+                postModal.style.display = 'flex';
+            }
+            
+            // 显示删除确认模态框
+            function showDeleteModal() {
+                document.getElementById('deleteProductId').value = product.id;
+                deleteModal.style.display = 'flex';
+            }
+            
+            // 初始化页面
+            async function initPage() {
+                // 检查管理员状态
+                await checkAdminStatus();
+
+               await toggleAdminUpload();
+    initMediaUpload(); 
+                // 获取并渲染产品详情
+                await renderProductDetails();
+                
+                // 设置主媒体预览
+                document.getElementById('productMainMedia').addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    const preview = document.getElementById('mainMediaPreview');
+                    const imagePreview = document.getElementById('mainImagePreview');
+                    const videoPreview = document.getElementById('mainVideoPreview');
+                    
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            if (file.type.startsWith('image/')) {
+                                imagePreview.src = e.target.result;
+                                imagePreview.style.display = 'block';
+                                videoPreview.style.display = 'none';
+                            } else if (file.type.startsWith('video/')) {
+                                videoPreview.src = e.target.result;
+                                videoPreview.style.display = 'block';
+                                imagePreview.style.display = 'none';
+                            }
+                            preview.style.display = 'block';
+                        };
+                        reader.readAsDataURL(file);
+                    } else {
+                        preview.style.display = 'none';
+                    }
+                });
+                
+                // 设置附加媒体预览
+                document.getElementById('productAdditionalMedia').addEventListener('change', function(e) {
+                    const files = e.target.files;
+                    const preview = document.getElementById('additionalMediaPreview');
+                    const gallery = document.getElementById('additionalMediaGallery');
+                    
+                    if (files && files.length > 0) {
+                        gallery.innerHTML = '';
+                        
+                        Array.from(files).forEach(file => {
+                            const reader = new FileReader();
+                            reader.onload = function(e) {
+                                const mediaItem = document.createElement('div');
+                                mediaItem.className = 'media-item';
+                                
+                                if (file.type.startsWith('image/')) {
+                                    mediaItem.innerHTML = `<img src="${e.target.result}" alt="预览图">`;
+                                } else if (file.type.startsWith('video/')) {
+                                    mediaItem.innerHTML = `<video src="${e.target.result}" controls></video>`;
+                                }
+                                
+                                gallery.appendChild(mediaItem);
+                            };
+                            reader.readAsDataURL(file);
+                        });
+                        
+                        preview.style.display = 'block';
+                    } else {
+                        preview.style.display = 'none';
+                    }
+                });
+            }
+            
+            // 初始化
+            initPage();
+            
+            // 登出按钮点击事件
+            logoutBtn.addEventListener('click', adminLogout);
+            
+            // 编辑按钮点击事件
+            editProductBtn.addEventListener('click', editProduct);
+            
+            // 删除按钮点击事件
+            deleteProductBtn.addEventListener('click', showDeleteModal);
+            
+            // 取消发布
+            cancelPost.addEventListener('click', function() {
+                postModal.style.display = 'none';
+            });
+            
+            // 提交发布/编辑
+            submitPost.addEventListener('click', async function() {
+                const title = document.getElementById('productTitle').value;
+                const description = document.getElementById('productDescription').value;
+                const specs = document.getElementById('productSpecs').value.split('\n').filter(s => s.trim() !== '');
+                const features = document.getElementById('productFeatures').value.split('\n').filter(f => f.trim() !== '');
+                const id = document.getElementById('editProductId').value;
+                const mainMediaFile = document.getElementById('productMainMedia').files[0];
+                const additionalMediaFiles = document.getElementById('productAdditionalMedia').files;
+                
+                if (!title) {
+                    alert('请填写产品名称！');
+                    return;
+                }
+                
+                const originalText = submitPost.textContent;
+                submitPost.textContent = '处理中...';
+                submitPost.disabled = true;
+                
+                try {
+                    // 上传主媒体
+                    let mainMediaUrl = product ? product.mainMedia : '';
+                    if (mainMediaFile) {
+                        mainMediaUrl = await uploadMedia(mainMediaFile);
+                    }
+                    
+                    // 上传附加媒体
+                    let additionalMediaUrls = product && product.additionalMedia ? [...product.additionalMedia] : [];
+                    if (additionalMediaFiles && additionalMediaFiles.length > 0) {
+                        const newMediaUrls = await Promise.all(
+                            Array.from(additionalMediaFiles).map(file => uploadMedia(file))
+                        );
+                        additionalMediaUrls = [...additionalMediaUrls, ...newMediaUrls];
+                    }
+                    
+                    // 更新产品数据
+                    const updatedProduct = {
+                        id: id || Date.now().toString(),
+                        title,
+                        description,
+                        specs,
+                        features,
+                        mainMedia: mainMediaUrl,
+                        additionalMedia: additionalMediaUrls,
+                        date: new Date().toISOString().split('T')[0]
+                    };
+                    
+                    // 保存产品
+                    await saveProduct(updatedProduct);
+                    
+                    // 重置表单
+                    document.getElementById('productTitle').value = '';
+                    document.getElementById('productDescription').value = '';
+                    document.getElementById('productSpecs').value = '';
+                    document.getElementById('productFeatures').value = '';
+                    document.getElementById('productMainMedia').value = '';
+                    document.getElementById('productAdditionalMedia').value = '';
+                    document.getElementById('mainMediaPreview').style.display = 'none';
+                    document.getElementById('additionalMediaPreview').style.display = 'none';
+                    
+                    // 关闭模态框
+                    postModal.style.display = 'none';
+                    
+                    // 重新加载产品详情
+                    product = updatedProduct;
+                    await renderProductDetails();
+                    
+                    alert('产品保存成功！');
+                } catch (error) {
+                    console.error('保存产品失败:', error);
+                    alert('保存产品时出错: ' + error.message);
+                } finally {
+                    submitPost.textContent = originalText;
+                    submitPost.disabled = false;
+                }
+            });
+            
+            // 取消删除
+            cancelDelete.addEventListener('click', function() {
+                deleteModal.style.display = 'none';
+            });
+            
+            // 确认删除
+            confirmDelete.addEventListener('click', async function() {
+                const id = document.getElementById('deleteProductId').value;
+                if (!id) return;
+                
+                const originalText = confirmDelete.textContent;
+                confirmDelete.textContent = '删除中...';
+                confirmDelete.disabled = true;
+                
+                try {
+                    await deleteProduct(id);
+                    
+                    // 关闭模态框
+                    deleteModal.style.display = 'none';
+                    
+                    // 跳转回产品列表
+                    window.location.href = 'index.html#products-section';
+                } catch (error) {
+                    console.error('删除失败:', error);
+                    alert('删除产品时出错: ' + error.message);
+                } finally {
+                    confirmDelete.textContent = originalText;
+                    confirmDelete.disabled = false;
+                }
+            });
+        });
+        // 鼠标点击特效
+document.addEventListener('click', function(e) {
+    // 创建特效元素
+    const effect = document.createElement('div');
+    effect.className = 'click-effect';
+    
+    // 设置位置
+    effect.style.left = e.clientX + 'px';
+    effect.style.top = e.clientY + 'px';
+    
+    // 添加到页面
+    document.body.appendChild(effect);
+    
+    // 动画结束后移除元素
+    setTimeout(() => {
+        effect.remove();
+    }, 1000);
+});
+    </script>
+</body>
+</html>
